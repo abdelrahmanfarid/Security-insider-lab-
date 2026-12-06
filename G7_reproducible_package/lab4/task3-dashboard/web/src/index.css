@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+/* dark mode follows the data-theme attribute set in index.html / ThemeToggle */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* Design tokens. Chart colours are the validated categorical slots 1-2 and the
+   fixed status colours of the dataviz reference palette (see README). */
+:root {
+  color-scheme: light;
+  --page: #f9f9f9;
+  --surface: #ffffff;
+  --ink: #191919;
+  --ink-2: #666666;
+  --hairline: #e7e7e7;
+  --axis: #c2c2c2;
+  --border: rgba(11, 11, 11, 0.1);
+  --series-1: #257de0; /* passed / BENIGN */
+  --series-2: #f47230; /* dropped / DDoS */
+  --good: #0aac23;
+  --critical: #dc3c3d;
+  --good-text: #006c10;
+  --accent: #257de0;
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0b0b0b;
+  --surface: #191919;
+  --ink: #efefef;
+  --ink-2: #9c9c9c;
+  --hairline: #303030;
+  --axis: #474747;
+  --border: rgba(255, 255, 255, 0.1);
+  --series-1: #338ced;
+  --series-2: #e76624;
+  --good: #0aac23;
+  --critical: #dc3c3d;
+  --good-text: #53c556;
+  --accent: #338ced;
+}
+
+@theme inline {
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-hairline: var(--hairline);
+  --color-line: var(--border);
+  --color-series-1: var(--series-1);
+  --color-series-2: var(--series-2);
+  --color-good: var(--good);
+  --color-good-text: var(--good-text);
+  --color-critical: var(--critical);
+  --color-accent: var(--accent);
+  --font-sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+body {
+  @apply bg-page text-ink font-sans antialiased;
+}
+.tabular {
+  font-variant-numeric: tabular-nums;
+}

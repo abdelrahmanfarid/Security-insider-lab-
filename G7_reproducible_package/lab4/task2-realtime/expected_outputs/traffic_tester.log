@@ -1,0 +1,126 @@
+21:18:21 tester starting normal traffic to 10.89.60.10
+21:18:21 GET /file_1m.bin ok
+21:18:22 GET / ok
+21:18:24 GET / ok
+21:18:25 GET /file_100k.bin ok
+21:18:26 GET /file_100k.bin ok
+21:18:27 PING ok
+21:18:29 GET /file_100k.bin ok
+21:18:30 GET / ok
+21:18:32 GET /file_1m.bin ok
+21:18:33 GET / ok
+21:18:36 GET /file_100k.bin ok
+21:18:38 GET /file_100k.bin ok
+21:18:41 GET /file_1m.bin ok
+21:18:42 PING ok
+21:18:45 GET / ok
+21:18:48 GET /file_100k.bin ok
+21:18:51 GET /file_100k.bin ok
+21:18:52 PING ok
+21:18:56 GET / ok
+21:18:59 GET / ok
+21:19:00 GET /file_100k.bin ok
+21:19:02 GET / ok
+21:19:04 GET / ok
+21:19:05 GET /file_100k.bin ok
+21:19:07 GET / ok
+21:19:08 GET /file_1m.bin ok
+21:19:09 GET / ok
+21:19:12 GET / ok
+21:19:13 PING ok
+21:19:14 GET /file_100k.bin ok
+21:19:16 GET /file_100k.bin ok
+21:19:19 GET / ok
+21:19:20 PING ok
+21:19:21 GET /file_100k.bin ok
+21:19:22 GET /file_100k.bin ok
+21:19:23 PING ok
+21:19:24 GET / ok
+21:19:26 GET / ok
+21:19:27 GET / ok
+21:19:29 GET / ok
+21:19:31 GET /file_100k.bin ok
+21:19:33 GET /file_100k.bin ok
+21:19:36 GET /file_100k.bin ok
+21:19:37 PING ok
+21:19:40 GET /file_1m.bin ok
+21:19:41 GET / ok
+21:19:42 GET / ok
+21:19:45 GET /file_100k.bin ok
+21:19:48 GET /file_100k.bin ok
+21:19:50 GET /file_100k.bin ok
+21:19:53 GET /file_1m.bin ok
+21:19:56 GET / ok
+21:19:58 GET /file_1m.bin ok
+21:20:01 GET / ok
+21:20:03 GET /file_100k.bin ok
+21:20:04 PING ok
+21:20:06 GET /file_1m.bin ok
+21:20:09 GET / ok
+21:20:12 GET /file_100k.bin ok
+21:20:13 PING ok
+21:20:16 GET /file_100k.bin ok
+21:20:17 GET / ok
+21:20:19 GET / ok
+21:20:20 PING ok
+21:20:21 GET / ok
+21:20:22 PING ok
+21:20:23 GET /file_1m.bin ok
+21:20:27 GET / ok
+21:20:28 GET / ok
+21:20:31 GET / ok
+21:20:37 GET / FAILED
+21:20:41 GET /file_100k.bin FAILED
+21:20:46 GET /file_100k.bin FAILED
+21:20:51 GET /file_1m.bin FAILED
+21:20:53 PING FAILED
+21:20:58 GET /file_100k.bin FAILED
+21:21:00 PING FAILED
+21:21:05 GET /file_100k.bin FAILED
+21:21:10 GET /file_100k.bin FAILED
+21:21:15 GET / FAILED
+21:21:17 PING FAILED
+21:21:21 GET / FAILED
+21:21:27 GET /file_100k.bin FAILED
+21:21:31 GET / FAILED
+21:21:35 GET / FAILED
+21:21:40 GET /file_100k.bin FAILED
+21:21:44 GET / FAILED
+21:21:46 PING FAILED
+21:21:52 GET /file_1m.bin FAILED
+21:21:58 GET / FAILED
+21:22:02 GET / FAILED
+21:22:07 GET /file_100k.bin FAILED
+21:22:13 GET / FAILED
+21:22:17 GET / FAILED
+21:22:22 GET /file_1m.bin FAILED
+21:22:24 PING FAILED
+21:22:28 GET / FAILED
+21:22:32 GET / FAILED
+21:22:38 GET / FAILED
+21:22:42 GET / FAILED
+21:22:47 GET / FAILED
+21:22:53 GET /file_100k.bin FAILED
+21:22:57 GET / FAILED
+21:23:02 GET /file_100k.bin FAILED
+21:23:08 GET /file_100k.bin FAILED
+21:23:14 GET /file_100k.bin FAILED
+21:23:16 PING FAILED
+21:23:21 GET /file_100k.bin FAILED
+21:23:26 GET /file_1m.bin FAILED
+21:23:31 GET / FAILED
+21:23:33 PING FAILED
+21:23:39 GET /file_100k.bin FAILED
+21:23:45 GET / FAILED
+21:23:50 GET / FAILED
+21:23:52 PING FAILED
+21:23:56 GET /file_100k.bin FAILED
+21:24:00 GET / FAILED
+21:24:06 GET / FAILED
+21:24:08 GET / FAILED
+21:24:09 GET /file_1m.bin FAILED
+21:24:12 GET /file_100k.bin FAILED
+21:24:13 GET /file_100k.bin FAILED
+21:24:16 GET / FAILED
+21:24:17 PING ok
+21:24:22 GET /file_100k.bin FAILED

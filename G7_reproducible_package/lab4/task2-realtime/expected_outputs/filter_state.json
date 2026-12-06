@@ -1,0 +1,26 @@
+{
+  "updated": "2026-12-05 21:24:04",
+  "threshold": 3,
+  "min_prob": 0.9,
+  "allow": [
+    "10.89.60.1",
+    "10.89.60.10"
+  ],
+  "counters": {
+    "passed": 2762,
+    "dropped_blocklist": 135,
+    "dropped_rate_limit": 0
+  },
+  "blocked": [
+    {
+      "ip": "10.89.60.30",
+      "hits": 135,
+      "ddos_flows": 20,
+      "since": "2026-12-05 21:20:33",
+      "by": "agent"
+    }
+  ],
+  "alert_counts": {
+    "10.89.60.30": 20
+  }
+}

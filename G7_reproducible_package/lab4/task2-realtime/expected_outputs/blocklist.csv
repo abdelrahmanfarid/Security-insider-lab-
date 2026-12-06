@@ -1,0 +1,2 @@
+time,action,src_ip,ddos_flows,first_alert,by
+2026-12-05 21:20:33,block,10.89.60.30,3,2026-12-05 21:20:33,agent

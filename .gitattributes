@@ -1,0 +1,2 @@
+G7_reproducible_package/lab2/lab2.pcapng filter=lfs diff=lfs merge=lfs -text
+G7_reproducible_package/data/Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv filter=lfs diff=lfs merge=lfs -text

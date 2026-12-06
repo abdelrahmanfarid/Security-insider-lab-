@@ -1,0 +1,12 @@
+# Adds Python and the ML libraries to the CICFlowMeter image from Task 1, so one
+# container can turn captures into flows and classify them.
+# scikit-learn is pinned to the version used for training, so the saved models load.
+FROM cicflowmeter
+
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends python3-pip \
+ && rm -rf /var/lib/apt/lists/* \
+ && pip3 install --default-timeout=300 --retries 10 --break-system-packages --no-cache-dir pandas joblib scikit-learn==1.9.1
+
+WORKDIR /work
+ENTRYPOINT ["python3", "detect_live.py"]

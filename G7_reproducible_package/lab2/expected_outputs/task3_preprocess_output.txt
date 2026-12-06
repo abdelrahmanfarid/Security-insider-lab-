@@ -1,0 +1,50 @@
+Loaded 225,745 rows x 85 columns
+
+Label distribution:
+  DDoS        128,027  (56.7%)
+  BENIGN       97,718  (43.3%)
+
+Columns with Infinity/NaN values:
+  Flow Bytes/s         34
+  Flow Packets/s       34
+Dropping 34 rows (0.015% of the data)
+
+Dropping 10 constant columns: ['Bwd PSH Flags', 'Fwd URG Flags', 'Bwd URG Flags', 'CWE Flag Count', 'Fwd Avg Bytes/Bulk', 'Fwd Avg Packets/Bulk', 'Fwd Avg Bulk Rate', 'Bwd Avg Bytes/Bulk', 'Bwd Avg Packets/Bulk', 'Bwd Avg Bulk Rate']
+
+Dropping 9 duplicated columns:
+  SYN Flag Count           (same as Fwd PSH Flags)
+  ECE Flag Count           (same as RST Flag Count)
+  Avg Fwd Segment Size     (same as Fwd Packet Length Mean)
+  Avg Bwd Segment Size     (same as Bwd Packet Length Mean)
+  Fwd Header Length.1      (same as Fwd Header Length)
+  Subflow Fwd Packets      (same as Total Fwd Packets)
+  Subflow Fwd Bytes        (same as Total Length of Fwd Packets)
+  Subflow Bwd Packets      (same as Total Backward Packets)
+  Subflow Bwd Bytes        (same as Total Length of Bwd Packets)
+
+Scaled 60 features to [0.0, 1.0]
+
+Top 20 features by ANOVA F-score:
+   1. Bwd Packet Length Mean          129,134.7
+   2. Bwd Packet Length Max           112,817.2
+   3. Bwd Packet Length Std           112,136.8
+   4. Destination Port                 79,247.0
+   5. Protocol                         64,704.7
+   6. URG Flag Count                   61,687.0
+   7. Packet Length Mean               58,669.4
+   8. Average Packet Size              58,405.8
+   9. Packet Length Std                55,321.8
+  10. Min Packet Length                50,469.7
+  11. Max Packet Length                46,777.3
+  12. Packet Length Variance           45,085.7
+  13. min_seg_size_forward             44,896.1
+  14. Bwd Packet Length Min            35,010.4
+  15. Fwd Packet Length Mean           32,963.9
+  16. Fwd Packet Length Max            26,038.2
+  17. Total Length of Fwd Packets      25,708.2
+  18. Bwd IAT Total                    25,527.4
+  19. Down/Up Ratio                    23,229.0
+  20. Fwd Packet Length Std            22,378.9
+
+Saved 225,711 rows x 21 columns to ddos_top20_scaled.csv
+Saved the full feature ranking to feature_scores.csv

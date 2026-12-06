@@ -1,0 +1,11 @@
+# Image for Lab 4 Task 1 (copied from Lab 3 Task 5): the xdp-lab image plus
+# the build dependencies of xdp-tools, and tcpdump to read xdpdump's pcap
+# output. xdp-tools itself is cloned and built inside the running container
+# by run_xdp_tools.sh, so that every installation step is logged.
+FROM localhost/xdp-lab
+
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends \
+      git ca-certificates gcc libc6-dev m4 pkg-config zlib1g-dev libpcap-dev \
+      tcpdump \
+ && rm -rf /var/lib/apt/lists/*

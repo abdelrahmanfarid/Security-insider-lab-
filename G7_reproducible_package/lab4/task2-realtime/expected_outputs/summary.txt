@@ -1,0 +1,22 @@
+Capture files written: 14; classified: 13
+Live flows classified: 285  ->  BENIGN 285
+Live flows per source IP and prediction:
+prediction   BENIGN
+src_ip             
+10.89.60.10       1
+10.89.60.20     164
+10.89.60.30     119
+8.6.0.1           1
+Processing time per capture file (CICFlowMeter + classifier): mean 8.2s, max 19.1s
+
+Replayed flow records: 20 -> DDoS 20 (source 10.89.60.30)
+
+Blocklist decisions:
+               time action      src_ip  ddos_flows         first_alert    by
+2026-12-05 21:20:33  block 10.89.60.30           3 2026-12-05 21:20:33 agent
+
+XDP counters at the end: passed 1,970, dropped (blocklist) 47, dropped (rate limit) 0; blocklist hits: 10.89.60.30:47
+
+Normal-traffic requests per client:
+  client   115 ok, 0 failed
+  tester   70 ok, 18 failed, first failure at 21:20:37

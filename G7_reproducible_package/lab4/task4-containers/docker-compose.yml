@@ -1,0 +1,44 @@
+# Lab 4, Task 4 - the same deployment as run_containers.sh, as a Compose file.
+#   docker compose up -d                                  # start
+#   docker compose exec nginx ping -c 3 apache            # Nginx -> Apache
+#   docker compose exec apache ping -c 3 nginx            # Apache -> Nginx
+#   docker compose exec client ping -c 3 nginx            # client -> Nginx
+#   docker compose down                                   # stop and remove
+# Web pages from the host: http://localhost:8080 (Nginx), http://localhost:8081 (Apache)
+name: lab4
+
+services:
+  nginx:
+    image: docker.io/library/nginx:alpine
+    container_name: lab4-nginx
+    hostname: nginx
+    cap_add: [NET_RAW]          # ping opens a raw ICMP socket
+    ports: ["8080:80"]
+    volumes: ["./nginx/index.html:/usr/share/nginx/html/index.html:ro"]
+    networks:
+      lab4net: { ipv4_address: 172.30.0.10 }
+
+  apache:
+    image: docker.io/library/httpd:alpine
+    container_name: lab4-apache
+    hostname: apache
+    cap_add: [NET_RAW]
+    ports: ["8081:80"]
+    volumes: ["./apache/index.html:/usr/local/apache2/htdocs/index.html:ro"]
+    networks:
+      lab4net: { ipv4_address: 172.30.0.11 }
+
+  client:
+    image: docker.io/library/alpine:3
+    container_name: lab4-client
+    hostname: client
+    cap_add: [NET_RAW]
+    command: ["sleep", "infinity"]
+    networks:
+      lab4net: { ipv4_address: 172.30.0.20 }
+
+networks:
+  lab4net:
+    name: lab4net
+    ipam:
+      config: [{ subnet: 172.30.0.0/24 }]

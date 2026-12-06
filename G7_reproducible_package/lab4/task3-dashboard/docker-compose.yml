@@ -1,0 +1,20 @@
+# Lab 4, Task 3 - dashboard of the Task 2 real-time cycle.
+#   docker compose up -d --build        -> http://localhost:8088
+# It reads (and, for operator actions, writes commands into) the Task 2 results
+# folder. With Task 2 running it is live; otherwise it shows the last recorded run.
+name: lab4dash
+
+services:
+  dashboard:
+    build: .
+    image: localhost/lab4-dashboard
+    container_name: rt-dashboard
+    ports: ["8088:8080"]
+    volumes:
+      - ../task2-realtime/results:/shared
+      - ../task2-realtime/detector/attack_flows.csv:/app/attack_flows.csv:ro
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/api/health"]
+      interval: 10s
+      timeout: 3s
+    restart: unless-stopped

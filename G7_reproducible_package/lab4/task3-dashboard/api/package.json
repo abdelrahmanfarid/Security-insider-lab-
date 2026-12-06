@@ -1,0 +1,23 @@
+{
+  "name": "lab4-dashboard-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Lab 4 Task 3: API of the real-time DDoS dashboard (reads the Task 2 results folder)",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/api/src/server.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@fastify/static": "^11.0.0",
+    "csv-parse": "^7.0.3",
+    "fastify": "^5.12.8"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "tsx": "^4.23.15",
+    "typescript": "~5.9.3"
+  }
+}

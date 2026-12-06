@@ -1,0 +1,58 @@
+# Lab 4, Task 2 - real-time cycle:
+#   capture (tcpdump) -> flowmeter (CICFlowMeter) -> classifier (Decision Tree) -> filter (XDP)
+# Start with ./run_realtime.sh (or: docker compose up -d --build). All live data
+# goes to ./results, which every container mounts as /shared.
+name: lab4rt
+
+services:
+  server:                       # protected host: XDP filter, web server, capture, filter agent
+    build: ./server
+    image: localhost/lab4-server
+    container_name: rt-server
+    hostname: server
+    privileged: true            # needed to attach XDP programs and use bpftool
+    environment:
+      ROTATE: "15"              # seconds per capture file
+    command: ["./start.sh", "--threshold", "3", "--min-prob", "0.9", "--allow", "10.89.60.1,10.89.60.10"]
+    volumes: ["./results:/shared"]
+    networks:
+      lab4rt: { ipv4_address: 10.89.60.10 }
+
+  detector:                     # flowmeter + classifier (user space)
+    build: ./detector
+    image: localhost/lab4-detector
+    platform: linux/amd64       # CICFlowMeter's jnetpcap library is x86-64 only
+    container_name: rt-detector
+    command: ["--shared", "/shared"]
+    volumes: ["./results:/shared"]
+    depends_on: [server]
+    networks:
+      lab4rt: { ipv4_address: 10.89.60.5 }
+
+  client:                       # normal user
+    image: docker.io/library/alpine:3
+    container_name: rt-client
+    hostname: client
+    cap_add: [NET_RAW]          # ping opens a raw ICMP socket
+    command: ["sh", "/client/traffic.sh", "client"]
+    volumes: ["./client:/client:ro", "./results:/shared"]
+    depends_on: [server]
+    networks:
+      lab4rt: { ipv4_address: 10.89.60.20 }
+
+  tester:                       # second normal user; target of the detection -> filter test
+    image: docker.io/library/alpine:3
+    container_name: rt-tester
+    hostname: tester
+    cap_add: [NET_RAW]
+    command: ["sh", "/client/traffic.sh", "tester"]
+    volumes: ["./client:/client:ro", "./results:/shared"]
+    depends_on: [server]
+    networks:
+      lab4rt: { ipv4_address: 10.89.60.30 }
+
+networks:
+  lab4rt:
+    name: lab4rt
+    ipam:
+      config: [{ subnet: 10.89.60.0/24 }]
