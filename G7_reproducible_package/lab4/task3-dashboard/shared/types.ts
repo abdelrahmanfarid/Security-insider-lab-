@@ -108,4 +108,6 @@ export interface ClientTraffic {
 export interface ActionResult {
   ok: boolean;
   message: string;
+  /** Set when the action was refused because the Task 2 cycle is not running (HTTP 409). */
+  notRunning?: boolean;
 }

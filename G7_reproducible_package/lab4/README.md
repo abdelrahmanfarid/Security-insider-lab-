@@ -120,7 +120,7 @@ To keep the containers running afterwards for your own tests, use `KEEP=1 bash t
 | 15 | Unloads everything; `xdpdump -i eth0` without an XDP program | `WARNING: ... capturing in legacy mode!` (libpcap fallback) |
 | 16 | `xdp-bench drop -m skb eth0` during a SYN flood | `Average packets/s` (how fast generic XDP drops packets in this VM) |
 
-**Our numbers** (report run, `expected_outputs/xdp_tools_output.txt`): in §14 the attacker sent 2,268,373 SYNs and our rate limit dropped 2,265,873 of them (99.89%); in §16 xdp-bench dropped about 273,000 packets/s. Your packet counts and rates **will differ**, because flood speed depends on the CPU. What must reproduce is the behaviour in the table.
+**Our numbers** (report run, `expected_outputs/xdp_tools_output.txt`): in §14 the attacker sent 3,141,954 SYNs and our rate limit dropped 3,139,454 of them (99.92%); in §16 xdp-bench dropped about 654,000 packets/s. Your packet counts and rates **will differ**, because flood speed depends on the CPU. What must reproduce is the behaviour in the table.
 
 ## Step 1.2: Check the output
 
@@ -153,7 +153,7 @@ In the table, **lost** means the ping line `2 packets transmitted, 0 received, 1
 | 15 | `legacy mode` | `capturing in legacy mode!` | Without an XDP program, xdpdump falls back to libpcap |
 | 16 | `Average packets/s` | `Average packets/s : <number>` and `Rx dropped` equal to `Packets received` | xdp-bench drops everything |
 
-**Numbers that will differ, and that's fine:** the §14 flood size (we got 2,268,373 SYNs, 99.89% dropped), the §16 rate (we got about 273,000 packets/s), and every other count. They depend on the CPU. Only the drop rate above 99% and `passed` ≈ 5,000 (the rate limit lets 1,000 packets/s through for 5 s) must hold.
+**Numbers that will differ, and that's fine:** the §14 flood size (we got 3,141,954 SYNs, 99.92% dropped), the §16 rate (we got about 654,000 packets/s), and every other count. They depend on the CPU. Only the drop rate above 99% and `passed` ≈ 5,000 (the rate limit lets 1,000 packets/s through for 5 s) must hold.
 
 **The pcap:** open `task1-xdp-tools/results/xdpdump_capture.pcap` in Wireshark. It should show the client's 2 pings and one HTTP GET (8 packets). The `tcpdump` that comes with macOS can't read this pcap-ng file (`invalid packet capture length 98, bigger than snaplen`), and the same happens with our reference file. The decoded packets are already in §10 of the output.
 
@@ -249,14 +249,14 @@ KEEP=1 bash task2-realtime/run_realtime.sh
 **Expected summary** (report run, `expected_outputs/summary.txt`):
 
 ```
-Live flows classified: 285  ->  BENIGN 285
+Live flows classified: 242  ->  BENIGN 242
 Replayed flow records: 20 -> DDoS 20 (source 10.89.60.30)
 Blocklist decisions:
-  2026-12-05 21:20:33  block 10.89.60.30  ddos_flows 3  by agent
-XDP counters at the end: passed 1,970, dropped (blocklist) 47, dropped (rate limit) 0
+  2026-12-08 10:21:17  block 10.89.60.30  ddos_flows 3  by agent
+XDP counters at the end: passed 2,172, dropped (blocklist) 43, dropped (rate limit) 0
 Normal-traffic requests per client:
-  client   115 ok, 0 failed
-  tester   70 ok, 18 failed, first failure at 21:20:37
+  client   111 ok, 0 failed
+  tester   64 ok, 15 failed, first failure at 10:21:22
 ```
 
 ### What should happen, and why
@@ -268,10 +268,10 @@ The times are from our run (`expected_outputs/`). Yours differ, but the order an
 | Start | `xdpgeneric` and `prog/xdp id … name xdp_ddos_filter`; XDP counters start at 0; `blocklist {}` | `server/start.sh` attaches our XDP program to `eth0` in generic mode (containers use virtual veth interfaces), then starts the web server, `tcpdump` and the agent. Nobody is blocked yet. |
 | Phase 1 (120 s) | One detector line per capture, every ~15 s: `N flows -> 0 DDoS, N BENIGN`. Both traffic logs show only `ok`. `dropped(rate) 0`. | The client and the tester send **normal** traffic (one request every 1–3 s, now and then a ping). The model was trained to tell this apart from DDoS, so **0 DDoS means no false positives**. Normal traffic is far below 1,000 packets/s, so the rate limit never triggers. |
 | Phase 1 | The newest capture file isn't classified yet (`Capture files written: 14; classified: 13`) | `tcpdump` is still writing it. The detector only takes finished files. |
-| Phase 2, t = 0 (21:20:31) | `Wrote 20 CICIDS2017 DDoS flow records … as 10.89.60.30` | The slides forbid attack tools. So instead of sending an attack, `detector/replay_flows.py` takes 20 **real DDoS flow records** from CICIDS2017, sets their source IP to the tester's, and drops them into `results/replay/`. **No packets are sent.** The detector classifies them with the same model, skipping only CICFlowMeter, because they're already flows. |
-| t ≈ 2 s (21:20:33) | All 20 classified `DDoS` (in `alerts.csv`); `BLOCKED 10.89.60.30: 3 DDoS flows` | They are real attack flows, so the model flags them. The agent blocks the source as soon as the **3rd** alert arrives; the other 17 only raise the count. |
+| Phase 2, t = 0 (10:21:16) | `Wrote 20 CICIDS2017 DDoS flow records … as 10.89.60.30` | The slides forbid attack tools. So instead of sending an attack, `detector/replay_flows.py` takes 20 **real DDoS flow records** from CICIDS2017, sets their source IP to the tester's, and drops them into `results/replay/`. **No packets are sent.** The detector classifies them with the same model, skipping only CICFlowMeter, because they're already flows. |
+| t ≈ 1 s (10:21:17) | All 20 classified `DDoS` (in `alerts.csv`); `BLOCKED 10.89.60.30: 3 DDoS flows` | They are real attack flows, so the model flags them. The agent blocks the source as soon as the **3rd** alert arrives; the other 17 only raise the count. |
 | t ≈ 2 s | `bpftool map dump name blocklist` shows `"key": 507271434` | 507271434 is 10.89.60.30 stored as a 32-bit number (bytes `0a 59 3c 1e`, read little-endian). `"value"` is the number of the tester's packets dropped so far. |
-| t ≈ 6 s (21:20:37) | First `FAILED` line in `traffic_tester.log`; from then on, all of its requests and pings fail | Its **next** request after the block, 1–3 s later plus the 3 s `wget` timeout, is dropped by XDP. The block is by IP, so the tester's **normal** traffic is dropped too: that's the point of the test, because a filter can only act on addresses, not on "bad flows". |
+| t ≈ 6 s (10:21:22) | First `FAILED` line in `traffic_tester.log`; from then on, all of its requests and pings fail | Its **next** request after the block, 1–3 s later plus the 3 s `wget` timeout, is dropped by XDP. The block is by IP, so the tester's **normal** traffic is dropped too: that's the point of the test, because a filter can only act on addresses, not on "bad flows". |
 | After the block | `client … ok, 0 failed`; `dropped(blocklist)` keeps rising, and `blocklist {'10.89.60.30': N}` shows that every dropped packet came from the tester | Only the tester's IP is in the map, so the client is untouched. |
 | After the block | Later capture files contain **no flows from 10.89.60.30** (see `predictions.csv`) | XDP runs before the network stack, and before `tcpdump`. A dropped packet never reaches the capture, the web server or any socket. |
 | End | `Summary` printed; with `KEEP=1` the containers keep running | The agent keeps the block until an operator removes it (Task 3 dashboard) or the server restarts. |
@@ -315,14 +315,14 @@ cat task2-realtime/results/summary.txt
 | Line in `summary.txt` | Must be | May differ |
 | --- | --- | --- |
 | `Capture files written: N; classified: M` | N ≥ 10, and M = N or N−1 (the last file is still being written) | N, M |
-| `Live flows classified: N  ->  BENIGN N` | **Only `BENIGN`**, with no `DDoS` part | N (we had 285) |
+| `Live flows classified: N  ->  BENIGN N` | **Only `BENIGN`**, with no `DDoS` part | N (we had 242) |
 | `Live flows per source IP` | Only `10.89.60.20` (client) and `10.89.60.30` (tester) with many flows; `10.89.60.10` (the server itself, e.g. its replies counted as a new flow) and `8.6.0.1` (ARP frames) may appear with a few flows (we have seen up to 9). All of them must be BENIGN | The counts |
 | `Processing time per capture file` | `max` below 15 s (one capture period), so the detector keeps up | The times. Slower under x86 emulation on ARM |
 | `Replayed flow records: 20 -> DDoS 20 (source 10.89.60.30)` | **Exactly this** | — |
 | `Blocklist decisions:` | **Exactly one row**: `block 10.89.60.30  ddos_flows 3 … agent`, where `time` = `first_alert` (same second or within 1–2 s) | The date and time |
 | `XDP counters at the end` | `dropped (blocklist)` > 0, `dropped (rate limit) 0`, `blocklist hits: 10.89.60.30:<number>` | `passed`, the drop counts |
 | `client  N ok, 0 failed` | **0 failed** | N |
-| `tester  N ok, M failed, first failure at T` | M > 0, and **T is after** the block time (we blocked at 21:20:33, the first failure was at 21:20:37) | N, M, T |
+| `tester  N ok, M failed, first failure at T` | M > 0, and **T is after** the block time (we blocked at 10:21:17, the first failure was at 10:21:22) | N, M, T |
 
 **2. The XDP filter is attached to the server, and the agent blocked the tester:**
 
@@ -356,7 +356,7 @@ diff <(sed 's/(trained in [0-9.]*s)//' task2-realtime/expected_outputs/training_
 
 This must print `identical`. Only the training time is removed before comparing. The key lines are Decision Tree `Accuracy : 0.9995` with the confusion matrix `19,539  5 / 17  25,588`, and Logistic Regression `Accuracy : 0.9701`.
 
-**Differences you can ignore:** all counts and times; the number of capture files; the program `id` of `xdp_ddos_filter`; the build line (`Successfully tagged …` with Podman, `… Built` with Docker); an `rt-dashboard` line in `docker ps` if the Task 3 dashboard was already running (also `(unhealthy)` while it waits for the server); `tcpdump.log` reporting a few `packets dropped by kernel`.
+**Differences you can ignore:** all counts and times; the number of capture files; the program `id` of `xdp_ddos_filter`; an `rt-dashboard` line in `docker ps` if the Task 3 dashboard was already running (also `(unhealthy)` while it waits for the server); `tcpdump.log` reporting a few `packets dropped by kernel`.
 
 **The run fails** if any live flow is `DDoS`, fewer than 20 replayed records are `DDoS`, the blocklist is empty or contains an IP other than 10.89.60.30, the client has failed requests before the cycle is stopped, or the tester fails **before** the block. The most common causes are:
 
@@ -402,9 +402,17 @@ Open **http://localhost:8088** in a browser.
 2. In "Detection → filter test", replay 10 records with source `10.89.60.30`: they are classified DDoS and the agent blocks the tester again after 3 new alerts.
 3. **Block** `10.89.60.1` (the gateway): refused, because it is on the allow-list.
 
-Our screenshots of the dashboard during the report run are in `task3-dashboard/expected_outputs/` (`dashboard-light.png`, `dashboard-dark.png`).
+Each action shows its result under the panel (for example "unblock 10.89.60.30 sent to the filter agent"), and the history in the blocklist panel lists it with `by operator`.
 
-If Task 2 is not running, the dashboard shows the last recorded run ("Not running" in the header). Block/unblock commands are still accepted, but they only take effect once the Task 2 filter agent runs again.
+Our screenshots are in `task3-dashboard/expected_outputs/`: the dashboard with the cycle running (`dashboard-live-light.png`, `dashboard-live-dark.png`), the same page after the cycle was stopped, taken before the fix below (`dashboard-idle-before-fix.png`), and the disabled actions after the fix (`dashboard-idle-actions-off-blocklist.png`, `dashboard-idle-actions-off-replay.png`).
+
+If Task 2 is not running, the dashboard shows the last recorded run ("Not running" in the header), and **all actions are refused**: the Unblock, Block and Run test buttons are disabled with the note "Actions are off: the Task 2 cycle is not running", and the API answers `409` without writing any file. The API counts the cycle as running while the filter agent has rewritten `results/filter_state.json` within the last 20 s. To check it, stop only Task 2, wait 20 s, then try an action:
+
+```bash
+(cd task2-realtime && docker compose down) && sleep 20
+curl -s -X DELETE http://localhost:8088/api/blocklist/10.89.60.30
+# -> {"ok":false,"notRunning":true,"message":"the Task 2 cycle is not running (...); start it first, nothing was sent"}
+```
 
 ## Step 3.2: Stop Task 2 and the dashboard
 
@@ -453,7 +461,7 @@ To keep the containers running afterwards, use `KEEP=1 bash task4-containers/run
 
 ## Step 4.2: Check the output
 
-**Don't `diff` the file against `expected_outputs/`.** Even a correct run differs in many lines: network IDs, MAC addresses, ping times, dates, the host's IP in `docker logs`, image versions, and Docker vs. Podman formatting (our run used Podman). Search `task4-containers/results/containers_output.txt` for the lines below instead (open it in an editor and use Find, or use `grep`). Each section starts with a header like `===== 4. Ping …`. Every command is printed before its output, as `$ …` for the host or `[client]# …`, `[nginx]# …`, `[apache]# …`, `[other]# …` for a container, so you can tell who ran it.
+**Don't `diff` the file against `expected_outputs/`.** Even a correct run differs in many lines: network IDs, MAC addresses, ping times, dates, the host's IP in `docker logs`, and image versions. Search `task4-containers/results/containers_output.txt` for the lines below instead (open it in an editor and use Find, or use `grep`). Each section starts with a header like `===== 4. Ping …`. Every command is printed before its output, as `$ …` for the host or `[client]# …`, `[nginx]# …`, `[apache]# …`, `[other]# …` for a container, so you can tell who ran it.
 
 To print every line that matters at once, in order (the second `grep` hides the echoed commands, which contain the same search words):
 
@@ -554,7 +562,7 @@ docker rmi localhost/xdp-lab localhost/xdp-tools localhost/lab4-server localhost
 | `task2-realtime/expected_outputs/training_output.txt` | 2 | Feature selection and training output |
 | `task2-realtime/expected_outputs/summary.txt`, `run_output.txt` | 2 | Summary and full output of the cycle |
 | `task2-realtime/expected_outputs/*.csv`, `*.log`, `*.json`, `flows/`, `replay/` | 2 | Predictions, alerts, blocklist, XDP counters, traffic logs, flow CSVs, replayed records |
-| `task3-dashboard/expected_outputs/dashboard-light.png`, `dashboard-dark.png` | 3 | Screenshots of the dashboard during the report run |
+| `task3-dashboard/expected_outputs/*.png` | 3 | Screenshots of the dashboard: running, stopped, and with the actions turned off |
 | `task4-containers/expected_outputs/containers_output.txt` | 4 | Full output of all checks |
 
 The raw pcap captures of Task 2 (about 40 MB) are not included; every run records new ones.

@@ -7,12 +7,28 @@ import { isIPv4 } from "node:net";
 import path from "node:path";
 import { parse } from "csv-parse/sync";
 import type { ActionResult } from "../../shared/types.js";
-import { SHARED, filterState } from "./data.js";
+import { SHARED, filterStage, filterState } from "./data.js";
 
 const ATTACK_FLOWS = process.env.ATTACK_FLOWS ?? "/app/attack_flows.csv";
 const SERVER_IP = process.env.SERVER_IP ?? "10.89.60.10";
 
 const stamp = () => new Date().toISOString().replace(/[-:.TZ]/g, "");
+
+/**
+ * Actions are carried out by the Task 2 filter agent and detector. If they are
+ * not running, a command or replay file would lie unread in the results folder
+ * and be carried out much later, when the cycle is started again. So refuse it.
+ */
+async function refuseIfNotRunning(): Promise<ActionResult | null> {
+  const filter = await filterStage();
+  if (filter.live) return null;
+  const since = filter.ageS === null ? "no filter state found" : `filter agent last active ${filter.ageS} s ago`;
+  return {
+    ok: false,
+    notRunning: true,
+    message: `the Task 2 cycle is not running (${since}); start it first, nothing was sent`,
+  };
+}
 
 /** Write via a temporary name, so a reader never sees half a file. */
 async function writeAtomic(dir: string, name: string, content: string): Promise<void> {
@@ -24,6 +40,8 @@ async function writeAtomic(dir: string, name: string, content: string): Promise<
 }
 
 export async function requestBlock(ip: string, action: "block" | "unblock"): Promise<ActionResult> {
+  const notRunning = await refuseIfNotRunning();
+  if (notRunning) return notRunning;
   if (!isIPv4(ip)) return { ok: false, message: `${ip} is not an IPv4 address` };
   const state = await filterState();
   if (!state) return { ok: false, message: "the filter agent is not running (no filter_state.json)" };
@@ -44,6 +62,8 @@ export async function requestBlock(ip: string, action: "block" | "unblock"): Pro
  * detector. No packet is sent.
  */
 export async function replay(ip: string, rows: number): Promise<ActionResult> {
+  const notRunning = await refuseIfNotRunning();
+  if (notRunning) return notRunning;
   if (!isIPv4(ip)) return { ok: false, message: `${ip} is not an IPv4 address` };
   if (!Number.isInteger(rows) || rows < 1 || rows > 200) {
     return { ok: false, message: "rows must be between 1 and 200" };

@@ -1,78 +1,74 @@
-[detector] | 2026-12-05T22:18:28.999257000+01:00 [21:18:28] Model: Decision Tree (20 features)
-[detector] | 2026-12-05T22:18:28.999631000+01:00 [21:18:28] Watching /shared/captures/ (pcaps) and /shared/replay/ (flow CSVs)
-[detector] | 2026-12-05T22:18:46.407726000+01:00 [21:18:46] cap_20261205_211819.pcap: 27 flows -> 0 DDoS, 27 BENIGN  (11.3s)
-[detector] | 2026-12-05T22:18:55.774111000+01:00 [21:18:55] cap_20261205_211834.pcap: 21 flows -> 0 DDoS, 21 BENIGN  (5.3s)
-[detector] | 2026-12-05T22:19:15.374893000+01:00 [21:19:15] cap_20261205_211849.pcap: 20 flows -> 0 DDoS, 20 BENIGN  (9.5s)
-[detector] | 2026-12-05T22:19:24.344935000+01:00 [21:19:24] cap_20261205_211904.pcap: 30 flows -> 0 DDoS, 30 BENIGN  (4.9s)
-[detector] | 2026-12-05T22:19:53.521169000+01:00 [21:19:53] cap_20261205_211919.pcap: 33 flows -> 0 DDoS, 33 BENIGN  (19.1s)
-[detector] | 2026-12-05T22:20:03.053297000+01:00 [21:20:03] cap_20261205_211934.pcap: 27 flows -> 0 DDoS, 27 BENIGN  (7.5s)
-[detector] | 2026-12-05T22:20:13.286229000+01:00 [21:20:13] cap_20261205_211950.pcap: 26 flows -> 0 DDoS, 26 BENIGN  (6.2s)
-[detector] | 2026-12-05T22:20:30.924990000+01:00 [21:20:30] cap_20261205_212005.pcap: 25 flows -> 0 DDoS, 25 BENIGN  (9.5s)
-[detector] | 2026-12-05T22:20:33.034834000+01:00 [21:20:33] replay:replay_20261205_212031.csv: 20 flows -> 20 DDoS, 0 BENIGN  (0.1s)
-[detector] | 2026-12-05T22:20:33.050712000+01:00     ALERT  20 DDoS flow(s)  10.89.60.30 -> 10.89.60.10
-[detector] | 2026-12-05T22:20:44.491583000+01:00 [21:20:44] cap_20261205_212020.pcap: 23 flows -> 0 DDoS, 23 BENIGN  (7.3s)
-[detector] | 2026-12-05T22:20:55.643224000+01:00 [21:20:55] cap_20261205_212035.pcap: 13 flows -> 0 DDoS, 13 BENIGN  (5.1s)
-[detector] | 2026-12-05T22:21:12.892805000+01:00 [21:21:12] cap_20261205_212050.pcap: 14 flows -> 0 DDoS, 14 BENIGN  (5.1s)
-[detector] | 2026-12-05T22:21:29.191825000+01:00 [21:21:29] cap_20261205_212106.pcap: 14 flows -> 0 DDoS, 14 BENIGN  (6.1s)
-[detector] | 2026-12-05T22:21:46.612375000+01:00 [21:21:46] cap_20261205_212121.pcap: 12 flows -> 0 DDoS, 12 BENIGN  (9.3s)
-[server]   | 2026-12-05T22:18:19.169720000+01:00 [21:18:19] XDP filter attached to eth0: prog/xdp id 1178
-[server]   | 2026-12-05T22:18:19.172706000+01:00 [21:18:19] web server listening on port 80
-[server]   | 2026-12-05T22:18:19.173701000+01:00 [21:18:19] capturing on eth0, new file every 15s -> /shared/captures/
-[server]   | 2026-12-05T22:18:19.224398000+01:00 [21:18:19] filter agent started: block after 3 alerts with p_ddos >= 0.9; never block ['10.89.60.1', '10.89.60.10']
-[server]   | 2026-12-05T22:18:19.242519000+01:00 [21:18:19] XDP: passed 0  dropped(blocklist) 0  dropped(rate) 0  blocklist {}
-[server]   | 2026-12-05T22:18:24.264594000+01:00 [21:18:24] XDP: passed 95  dropped(blocklist) 0  dropped(rate) 0  blocklist {}
-[server]   | 2026-12-05T22:18:29.350150000+01:00 [21:18:29] XDP: passed 143  dropped(blocklist) 0  dropped(rate) 0  blocklist {}
-[server]   | 2026-12-05T22:18:34.401979000+01:00 [21:18:34] XDP: passed 225  dropped(blocklist) 0  dropped(rate) 0  blocklist {}
-[server]   | 2026-12-05T22:18:39.466998000+01:00 [21:18:39] XDP: passed 268  dropped(blocklist) 0  dropped(rate) 0  blocklist {}
-[server]   | 2026-12-05T22:18:44.705634000+01:00 [21:18:44] XDP: passed 360  dropped(blocklist) 0  dropped(rate) 0  blocklist {}
-[server]   | 2026-12-05T22:18:49.739169000+01:00 [21:18:49] XDP: passed 423  dropped(blocklist) 0  dropped(rate) 0  blocklist {}
-[server]   | 2026-12-05T22:18:54.750473000+01:00 [21:18:54] XDP: passed 455  dropped(blocklist) 0  dropped(rate) 0  blocklist {}
-[server]   | 2026-12-05T22:18:59.777389000+01:00 [21:18:59] XDP: passed 486  dropped(blocklist) 0  dropped(rate) 0  blocklist {}
-[server]   | 2026-12-05T22:19:04.803316000+01:00 [21:19:04] XDP: passed 532  dropped(blocklist) 0  dropped(rate) 0  blocklist {}
-[server]   | 2026-12-05T22:19:09.844537000+01:00 [21:19:09] XDP: passed 599  dropped(blocklist) 0  dropped(rate) 0  blocklist {}
-[server]   | 2026-12-05T22:19:14.877395000+01:00 [21:19:14] XDP: passed 644  dropped(blocklist) 0  dropped(rate) 0  blocklist {}
-[server]   | 2026-12-05T22:19:19.894596000+01:00 [21:19:19] XDP: passed 720  dropped(blocklist) 0  dropped(rate) 0  blocklist {}
-[server]   | 2026-12-05T22:19:24.913041000+01:00 [21:19:24] XDP: passed 778  dropped(blocklist) 0  dropped(rate) 0  blocklist {}
-[server]   | 2026-12-05T22:19:29.944135000+01:00 [21:19:29] XDP: passed 836  dropped(blocklist) 0  dropped(rate) 0  blocklist {}
-[server]   | 2026-12-05T22:19:34.984910000+01:00 [21:19:34] XDP: passed 906  dropped(blocklist) 0  dropped(rate) 0  blocklist {}
-[server]   | 2026-12-05T22:19:40.820121000+01:00 [21:19:40] XDP: passed 938  dropped(blocklist) 0  dropped(rate) 0  blocklist {}
-[server]   | 2026-12-05T22:19:46.467543000+01:00 [21:19:46] XDP: passed 1,043  dropped(blocklist) 0  dropped(rate) 0  blocklist {}
-[server]   | 2026-12-05T22:19:51.681656000+01:00 [21:19:51] XDP: passed 1,071  dropped(blocklist) 0  dropped(rate) 0  blocklist {}
-[server]   | 2026-12-05T22:19:56.734318000+01:00 [21:19:56] XDP: passed 1,149  dropped(blocklist) 0  dropped(rate) 0  blocklist {}
-[server]   | 2026-12-05T22:20:01.766441000+01:00 [21:20:01] XDP: passed 1,205  dropped(blocklist) 0  dropped(rate) 0  blocklist {}
-[server]   | 2026-12-05T22:20:06.816997000+01:00 [21:20:06] XDP: passed 1,299  dropped(blocklist) 0  dropped(rate) 0  blocklist {}
-[server]   | 2026-12-05T22:20:11.832327000+01:00 [21:20:11] XDP: passed 1,357  dropped(blocklist) 0  dropped(rate) 0  blocklist {}
-[server]   | 2026-12-05T22:20:16.857939000+01:00 [21:20:16] XDP: passed 1,427  dropped(blocklist) 0  dropped(rate) 0  blocklist {}
-[server]   | 2026-12-05T22:20:21.938061000+01:00 [21:20:21] XDP: passed 1,511  dropped(blocklist) 0  dropped(rate) 0  blocklist {}
-[server]   | 2026-12-05T22:20:27.245710000+01:00 [21:20:27] XDP: passed 1,588  dropped(blocklist) 0  dropped(rate) 0  blocklist {}
-[server]   | 2026-12-05T22:20:32.260967000+01:00 [21:20:32] XDP: passed 1,623  dropped(blocklist) 0  dropped(rate) 0  blocklist {}
-[server]   | 2026-12-05T22:20:33.264272000+01:00 [21:20:33] BLOCKED 10.89.60.30: 3 DDoS flows (first alert 2026-12-05 21:20:33) -> added to XDP blocklist
-[server]   | 2026-12-05T22:20:37.351882000+01:00 [21:20:37] XDP: passed 1,656  dropped(blocklist) 3  dropped(rate) 0  blocklist {'10.89.60.30': 3}
-[server]   | 2026-12-05T22:20:42.370022000+01:00 [21:20:42] XDP: passed 1,669  dropped(blocklist) 6  dropped(rate) 0  blocklist {'10.89.60.30': 6}
-[server]   | 2026-12-05T22:20:47.388934000+01:00 [21:20:47] XDP: passed 1,684  dropped(blocklist) 9  dropped(rate) 0  blocklist {'10.89.60.30': 9}
-[server]   | 2026-12-05T22:20:52.431669000+01:00 [21:20:52] XDP: passed 1,700  dropped(blocklist) 14  dropped(rate) 0  blocklist {'10.89.60.30': 14}
-[server]   | 2026-12-05T22:20:57.453378000+01:00 [21:20:57] XDP: passed 1,718  dropped(blocklist) 17  dropped(rate) 0  blocklist {'10.89.60.30': 17}
-[server]   | 2026-12-05T22:21:02.489398000+01:00 [21:21:02] XDP: passed 1,744  dropped(blocklist) 20  dropped(rate) 0  blocklist {'10.89.60.30': 20}
-[server]   | 2026-12-05T22:21:07.523860000+01:00 [21:21:07] XDP: passed 1,806  dropped(blocklist) 23  dropped(rate) 0  blocklist {'10.89.60.30': 23}
-[server]   | 2026-12-05T22:21:12.536514000+01:00 [21:21:12] XDP: passed 1,831  dropped(blocklist) 26  dropped(rate) 0  blocklist {'10.89.60.30': 26}
-[server]   | 2026-12-05T22:21:17.594197000+01:00 [21:21:17] XDP: passed 1,868  dropped(blocklist) 30  dropped(rate) 0  blocklist {'10.89.60.30': 30}
-[server]   | 2026-12-05T22:21:22.656858000+01:00 [21:21:22] XDP: passed 1,902  dropped(blocklist) 33  dropped(rate) 0  blocklist {'10.89.60.30': 33}
-[server]   | 2026-12-05T22:21:27.707735000+01:00 [21:21:27] XDP: passed 1,927  dropped(blocklist) 36  dropped(rate) 0  blocklist {'10.89.60.30': 36}
-[server]   | 2026-12-05T22:21:32.741795000+01:00 [21:21:32] XDP: passed 1,947  dropped(blocklist) 40  dropped(rate) 0  blocklist {'10.89.60.30': 40}
-[server]   | 2026-12-05T22:21:37.781102000+01:00 [21:21:37] XDP: passed 1,963  dropped(blocklist) 43  dropped(rate) 0  blocklist {'10.89.60.30': 43}
-[server]   | 2026-12-05T22:21:42.879854000+01:00 [21:21:42] XDP: passed 1,970  dropped(blocklist) 47  dropped(rate) 0  blocklist {'10.89.60.30': 47}
-[server]   | 2026-12-05T22:21:47.911080000+01:00 [21:21:47] XDP: passed 2,034  dropped(blocklist) 50  dropped(rate) 0  blocklist {'10.89.60.30': 50}
-[tester]   | 2026-12-05T22:20:37.224973000+01:00 wget: download timed out
-[tester]   | 2026-12-05T22:20:41.312682000+01:00 wget: download timed out
-[tester]   | 2026-12-05T22:20:46.320972000+01:00 wget: download timed out
-[tester]   | 2026-12-05T22:20:51.327280000+01:00 wget: download timed out
-[tester]   | 2026-12-05T22:20:58.333535000+01:00 wget: download timed out
-[tester]   | 2026-12-05T22:21:05.356456000+01:00 wget: download timed out
-[tester]   | 2026-12-05T22:21:10.368969000+01:00 wget: download timed out
-[tester]   | 2026-12-05T22:21:15.377260000+01:00 wget: download timed out
-[tester]   | 2026-12-05T22:21:21.398066000+01:00 wget: download timed out
-[tester]   | 2026-12-05T22:21:27.407449000+01:00 wget: download timed out
-[tester]   | 2026-12-05T22:21:31.419129000+01:00 wget: download timed out
-[tester]   | 2026-12-05T22:21:35.424695000+01:00 wget: download timed out
-[tester]   | 2026-12-05T22:21:40.440350000+01:00 wget: download timed out
-[tester]   | 2026-12-05T22:21:44.443746000+01:00 wget: download timed out
+rt-tester    | 2026-12-08T10:21:22.741949887Z wget: download timed out
+rt-tester    | 2026-12-08T10:21:27.756622333Z wget: download timed out
+rt-tester    | 2026-12-08T10:21:33.774771253Z wget: download timed out
+rt-tester    | 2026-12-08T10:21:37.789977296Z wget: download timed out
+rt-tester    | 2026-12-08T10:21:43.804534383Z wget: download timed out
+rt-detector  | 2026-12-08T10:19:11.583385840Z [10:19:11] Model: Decision Tree (20 features)
+rt-tester    | 2026-12-08T10:21:49.810436969Z wget: download timed out
+rt-tester    | 2026-12-08T10:21:53.822794054Z wget: download timed out
+rt-detector  | 2026-12-08T10:19:11.583410257Z [10:19:11] Watching /shared/captures/ (pcaps) and /shared/replay/ (flow CSVs)
+rt-tester    | 2026-12-08T10:21:59.838911626Z wget: download timed out
+rt-detector  | 2026-12-08T10:19:27.100224500Z [10:19:27] cap_20261208_101910.pcap: 22 flows -> 0 DDoS, 22 BENIGN  (1.5s)
+rt-detector  | 2026-12-08T10:19:42.454357465Z [10:19:42] cap_20261208_101925.pcap: 24 flows -> 0 DDoS, 24 BENIGN  (1.3s)
+rt-detector  | 2026-12-08T10:19:57.788470042Z [10:19:57] cap_20261208_101940.pcap: 20 flows -> 0 DDoS, 20 BENIGN  (1.3s)
+rt-detector  | 2026-12-08T10:20:13.090291091Z [10:20:13] cap_20261208_101955.pcap: 25 flows -> 0 DDoS, 25 BENIGN  (1.2s)
+rt-detector  | 2026-12-08T10:20:28.442804084Z [10:20:28] cap_20261208_102010.pcap: 25 flows -> 0 DDoS, 25 BENIGN  (1.3s)
+rt-detector  | 2026-12-08T10:20:43.813374799Z [10:20:43] cap_20261208_102026.pcap: 26 flows -> 0 DDoS, 26 BENIGN  (1.3s)
+rt-detector  | 2026-12-08T10:21:01.150003543Z [10:21:01] cap_20261208_102041.pcap: 22 flows -> 0 DDoS, 22 BENIGN  (1.3s)
+rt-tester    | 2026-12-08T10:22:04.850602503Z wget: download timed out
+rt-detector  | 2026-12-08T10:21:16.851596509Z [10:21:16] cap_20261208_102058.pcap: 25 flows -> 0 DDoS, 25 BENIGN  (1.6s)
+rt-detector  | 2026-12-08T10:21:16.859551634Z [10:21:16] replay:replay_20261208_102116.csv: 20 flows -> 20 DDoS, 0 BENIGN  (0.0s)
+rt-tester    | 2026-12-08T10:22:09.862953922Z wget: download timed out
+rt-detector  | 2026-12-08T10:21:16.862454801Z     ALERT  20 DDoS flow(s)  10.89.60.30 -> 10.89.60.10
+rt-detector  | 2026-12-08T10:21:32.270285127Z [10:21:32] cap_20261208_102114.pcap: 14 flows -> 0 DDoS, 14 BENIGN  (1.4s)
+rt-detector  | 2026-12-08T10:21:47.605783718Z [10:21:47] cap_20261208_102129.pcap: 10 flows -> 0 DDoS, 10 BENIGN  (1.3s)
+rt-detector  | 2026-12-08T10:22:02.906100544Z [10:22:02] cap_20261208_102144.pcap: 17 flows -> 0 DDoS, 17 BENIGN  (1.3s)
+rt-detector  | 2026-12-08T10:22:16.200492967Z [10:22:16] cap_20261208_102159.pcap: 12 flows -> 0 DDoS, 12 BENIGN  (1.3s)
+rt-tester    | 2026-12-08T10:22:13.877756966Z wget: download timed out
+rt-tester    | 2026-12-08T10:22:19.893933052Z wget: download timed out
+rt-tester    | 2026-12-08T10:22:25.907217513Z wget: download timed out
+rt-server    | 2026-12-08T10:19:10.115579547Z [10:19:10] XDP filter attached to eth0: prog/xdp id 36
+rt-server    | 2026-12-08T10:19:10.116947839Z [10:19:10] web server listening on port 80
+rt-server    | 2026-12-08T10:19:10.116959089Z [10:19:10] capturing on eth0, new file every 15s -> /shared/captures/
+rt-server    | 2026-12-08T10:19:10.150337047Z [10:19:10] filter agent started: block after 3 alerts with p_ddos >= 0.9; never block ['10.89.60.1', '10.89.60.10']
+rt-server    | 2026-12-08T10:19:10.157089381Z [10:19:10] XDP: passed 3  dropped(blocklist) 0  dropped(rate) 0  blocklist {}
+rt-server    | 2026-12-08T10:19:15.177478050Z [10:19:15] XDP: passed 149  dropped(blocklist) 0  dropped(rate) 0  blocklist {}
+rt-server    | 2026-12-08T10:19:20.202072594Z [10:19:20] XDP: passed 196  dropped(blocklist) 0  dropped(rate) 0  blocklist {}
+rt-server    | 2026-12-08T10:19:25.231489680Z [10:19:25] XDP: passed 229  dropped(blocklist) 0  dropped(rate) 0  blocklist {}
+rt-server    | 2026-12-08T10:19:30.253299251Z [10:19:30] XDP: passed 265  dropped(blocklist) 0  dropped(rate) 0  blocklist {}
+rt-server    | 2026-12-08T10:19:35.265638337Z [10:19:35] XDP: passed 321  dropped(blocklist) 0  dropped(rate) 0  blocklist {}
+rt-server    | 2026-12-08T10:19:40.285849756Z [10:19:40] XDP: passed 358  dropped(blocklist) 0  dropped(rate) 0  blocklist {}
+rt-server    | 2026-12-08T10:19:45.305864508Z [10:19:45] XDP: passed 415  dropped(blocklist) 0  dropped(rate) 0  blocklist {}
+rt-server    | 2026-12-08T10:19:50.329755219Z [10:19:50] XDP: passed 449  dropped(blocklist) 0  dropped(rate) 0  blocklist {}
+rt-server    | 2026-12-08T10:19:55.356105180Z [10:19:55] XDP: passed 528  dropped(blocklist) 0  dropped(rate) 0  blocklist {}
+rt-server    | 2026-12-08T10:20:00.377214335Z [10:20:00] XDP: passed 571  dropped(blocklist) 0  dropped(rate) 0  blocklist {}
+rt-server    | 2026-12-08T10:20:05.400306420Z [10:20:05] XDP: passed 621  dropped(blocklist) 0  dropped(rate) 0  blocklist {}
+rt-server    | 2026-12-08T10:20:10.419913089Z [10:20:10] XDP: passed 656  dropped(blocklist) 0  dropped(rate) 0  blocklist {}
+rt-server    | 2026-12-08T10:20:15.446173550Z [10:20:15] XDP: passed 705  dropped(blocklist) 0  dropped(rate) 0  blocklist {}
+rt-server    | 2026-12-08T10:20:20.461389969Z [10:20:20] XDP: passed 832  dropped(blocklist) 0  dropped(rate) 0  blocklist {}
+rt-server    | 2026-12-08T10:20:25.477258471Z [10:20:25] XDP: passed 862  dropped(blocklist) 0  dropped(rate) 0  blocklist {}
+rt-server    | 2026-12-08T10:20:30.509003001Z [10:20:30] XDP: passed 939  dropped(blocklist) 0  dropped(rate) 0  blocklist {}
+rt-server    | 2026-12-08T10:20:35.532157337Z [10:20:35] XDP: passed 1,037  dropped(blocklist) 0  dropped(rate) 0  blocklist {}
+rt-server    | 2026-12-08T10:20:40.557124298Z [10:20:40] XDP: passed 1,115  dropped(blocklist) 0  dropped(rate) 0  blocklist {}
+rt-server    | 2026-12-08T10:20:45.576581008Z [10:20:45] XDP: passed 1,203  dropped(blocklist) 0  dropped(rate) 0  blocklist {}
+rt-server    | 2026-12-08T10:20:50.609988969Z [10:20:50] XDP: passed 1,253  dropped(blocklist) 0  dropped(rate) 0  blocklist {}
+rt-server    | 2026-12-08T10:20:55.642367597Z [10:20:55] XDP: passed 1,296  dropped(blocklist) 0  dropped(rate) 0  blocklist {}
+rt-server    | 2026-12-08T10:21:00.658905585Z [10:21:00] XDP: passed 1,391  dropped(blocklist) 0  dropped(rate) 0  blocklist {}
+rt-server    | 2026-12-08T10:21:05.690599545Z [10:21:05] XDP: passed 1,425  dropped(blocklist) 0  dropped(rate) 0  blocklist {}
+rt-server    | 2026-12-08T10:21:10.714178506Z [10:21:10] XDP: passed 1,506  dropped(blocklist) 0  dropped(rate) 0  blocklist {}
+rt-server    | 2026-12-08T10:21:15.736991800Z [10:21:15] XDP: passed 1,623  dropped(blocklist) 0  dropped(rate) 0  blocklist {}
+rt-server    | 2026-12-08T10:21:17.744097218Z [10:21:17] BLOCKED 10.89.60.30: 3 DDoS flows (first alert 2026-12-08 10:21:16) -> added to XDP blocklist
+rt-server    | 2026-12-08T10:21:20.757930678Z [10:21:20] XDP: passed 1,646  dropped(blocklist) 1  dropped(rate) 0  blocklist {'10.89.60.30': 1}
+rt-server    | 2026-12-08T10:21:25.775743555Z [10:21:25] XDP: passed 1,696  dropped(blocklist) 4  dropped(rate) 0  blocklist {'10.89.60.30': 4}
+rt-server    | 2026-12-08T10:21:30.789701376Z [10:21:30] XDP: passed 1,719  dropped(blocklist) 9  dropped(rate) 0  blocklist {'10.89.60.30': 9}
+rt-server    | 2026-12-08T10:21:35.815663212Z [10:21:35] XDP: passed 1,747  dropped(blocklist) 12  dropped(rate) 0  blocklist {'10.89.60.30': 12}
+rt-server    | 2026-12-08T10:21:40.835183131Z [10:21:40] XDP: passed 1,805  dropped(blocklist) 15  dropped(rate) 0  blocklist {'10.89.60.30': 15}
+rt-server    | 2026-12-08T10:21:45.862876884Z [10:21:45] XDP: passed 1,862  dropped(blocklist) 17  dropped(rate) 0  blocklist {'10.89.60.30': 17}
+rt-server    | 2026-12-08T10:21:50.894535386Z [10:21:50] XDP: passed 1,882  dropped(blocklist) 21  dropped(rate) 0  blocklist {'10.89.60.30': 21}
+rt-server    | 2026-12-08T10:21:55.925884472Z [10:21:55] XDP: passed 1,944  dropped(blocklist) 25  dropped(rate) 0  blocklist {'10.89.60.30': 25}
+rt-server    | 2026-12-08T10:22:00.959204501Z [10:22:00] XDP: passed 1,974  dropped(blocklist) 28  dropped(rate) 0  blocklist {'10.89.60.30': 28}
+rt-server    | 2026-12-08T10:22:05.987320629Z [10:22:05] XDP: passed 1,990  dropped(blocklist) 31  dropped(rate) 0  blocklist {'10.89.60.30': 31}
+rt-server    | 2026-12-08T10:22:11.010225381Z [10:22:11] XDP: passed 2,012  dropped(blocklist) 35  dropped(rate) 0  blocklist {'10.89.60.30': 35}
+rt-server    | 2026-12-08T10:22:16.024409759Z [10:22:16] XDP: passed 2,052  dropped(blocklist) 37  dropped(rate) 0  blocklist {'10.89.60.30': 37}
+rt-server    | 2026-12-08T10:22:21.059378094Z [10:22:21] XDP: passed 2,073  dropped(blocklist) 40  dropped(rate) 0  blocklist {'10.89.60.30': 40}
+rt-server    | 2026-12-08T10:22:26.087574638Z [10:22:26] XDP: passed 2,172  dropped(blocklist) 43  dropped(rate) 0  blocklist {'10.89.60.30': 43}

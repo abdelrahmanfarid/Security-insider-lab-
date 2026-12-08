@@ -106,8 +106,8 @@ export default function App() {
       <div className="grid gap-5 lg:grid-cols-[2fr_1fr]">
         <FlowsTable />
         <div className="space-y-5">
-          <BlocklistPanel allow={overview.data?.stages.filter.allow ?? []} />
-          <ReplayPanel />
+          <BlocklistPanel allow={overview.data?.stages.filter.allow ?? []} live={overview.data?.live ?? false} />
+          <ReplayPanel live={overview.data?.live ?? false} />
           <ClientsPanel />
           <AlertsFeed />
         </div>

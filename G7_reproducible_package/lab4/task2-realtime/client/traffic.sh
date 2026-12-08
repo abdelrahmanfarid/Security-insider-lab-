@@ -6,6 +6,12 @@
 NAME=${1:-client}
 SERVER=${SERVER:-10.89.60.10}
 LOG=/shared/traffic_$NAME.log
+# The clients start together with the server: wait (at most 30 s) until its web
+# server answers, so that its start-up is not logged as a failed request.
+i=0
+until wget -q -T 2 -O /dev/null "http://$SERVER/" || [ "$i" -ge 30 ]; do
+    i=$((i + 1)); sleep 1
+done
 echo "$(date +%T) $NAME starting normal traffic to $SERVER" >> "$LOG"
 while true; do
     case $((RANDOM % 6)) in

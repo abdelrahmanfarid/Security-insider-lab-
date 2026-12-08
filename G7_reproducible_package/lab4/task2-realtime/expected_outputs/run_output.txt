@@ -1,102 +1,98 @@
 
 ===== Build images (the first build of the detector takes several minutes) =====
-Successfully tagged localhost/lab4-detector:latest
-671f9931896eec5957c752c82ffb1d2d57b4fdfbbdec01ae6612352d7e7993ca
+ detector  Built
+ server  Built
 
 ===== Start the real-time cycle =====
 $ compose up -d | tail -4
-rt-server
-rt-detector
-rt-client
-rt-tester
 $ docker ps --filter name=rt- --format 'table {{.Names}}\t{{.Image}}\t{{.Status}}'
-NAMES         IMAGE                            STATUS
-rt-dashboard  localhost/lab4-dashboard:latest  Up 2 minutes (unhealthy)
-rt-server     localhost/lab4-server:latest     Up 7 seconds
-rt-detector   localhost/lab4-detector:latest   Up 7 seconds
-rt-client     docker.io/library/alpine:3       Up 6 seconds
-rt-tester     docker.io/library/alpine:3       Up 5 seconds
+NAMES          IMAGE                      STATUS
+rt-client      alpine:3                   Up 5 seconds
+rt-tester      alpine:3                   Up 5 seconds
+rt-detector    localhost/lab4-detector    Up 5 seconds
+rt-server      localhost/lab4-server      Up 5 seconds
+rt-dashboard   localhost/lab4-dashboard   Up 7 minutes (healthy)
 $ compose logs --no-color server | tail -4
-[server] | [21:18:19] capturing on eth0, new file every 15s -> /shared/captures/
-[server] | [21:18:19] filter agent started: block after 3 alerts with p_ddos >= 0.9; never block ['10.89.60.1', '10.89.60.10']
-[server] | [21:18:19] XDP: passed 0  dropped(blocklist) 0  dropped(rate) 0  blocklist {}
-[server] | [21:18:24] XDP: passed 95  dropped(blocklist) 0  dropped(rate) 0  blocklist {}
+rt-server  | [10:19:10] capturing on eth0, new file every 15s -> /shared/captures/
+rt-server  | [10:19:10] filter agent started: block after 3 alerts with p_ddos >= 0.9; never block ['10.89.60.1', '10.89.60.10']
+rt-server  | [10:19:10] XDP: passed 3  dropped(blocklist) 0  dropped(rate) 0  blocklist {}
+rt-server  | [10:19:15] XDP: passed 149  dropped(blocklist) 0  dropped(rate) 0  blocklist {}
 $ compose exec -T server ip -d link show dev eth0 | grep -oE 'xdpgeneric|prog/xdp id [0-9]+ name [a-z_]+'
 xdpgeneric
-prog/xdp id 1178 name xdp_ddos_filter
+prog/xdp id 36 name xdp_ddos_filter
 
 ===== Phase 1: normal traffic only, 120 s =====
 $ compose logs --no-color detector | tail -12
-[detector] | [21:18:28] Model: Decision Tree (20 features)
-[detector] | [21:18:28] Watching /shared/captures/ (pcaps) and /shared/replay/ (flow CSVs)
-[detector] | [21:18:46] cap_20261205_211819.pcap: 27 flows -> 0 DDoS, 27 BENIGN  (11.3s)
-[detector] | [21:18:55] cap_20261205_211834.pcap: 21 flows -> 0 DDoS, 21 BENIGN  (5.3s)
-[detector] | [21:19:15] cap_20261205_211849.pcap: 20 flows -> 0 DDoS, 20 BENIGN  (9.5s)
-[detector] | [21:19:24] cap_20261205_211904.pcap: 30 flows -> 0 DDoS, 30 BENIGN  (4.9s)
-[detector] | [21:19:53] cap_20261205_211919.pcap: 33 flows -> 0 DDoS, 33 BENIGN  (19.1s)
-[detector] | [21:20:03] cap_20261205_211934.pcap: 27 flows -> 0 DDoS, 27 BENIGN  (7.5s)
-[detector] | [21:20:13] cap_20261205_211950.pcap: 26 flows -> 0 DDoS, 26 BENIGN  (6.2s)
+rt-detector  | [10:19:11] Model: Decision Tree (20 features)
+rt-detector  | [10:19:11] Watching /shared/captures/ (pcaps) and /shared/replay/ (flow CSVs)
+rt-detector  | [10:19:27] cap_20261208_101910.pcap: 22 flows -> 0 DDoS, 22 BENIGN  (1.5s)
+rt-detector  | [10:19:42] cap_20261208_101925.pcap: 24 flows -> 0 DDoS, 24 BENIGN  (1.3s)
+rt-detector  | [10:19:57] cap_20261208_101940.pcap: 20 flows -> 0 DDoS, 20 BENIGN  (1.3s)
+rt-detector  | [10:20:13] cap_20261208_101955.pcap: 25 flows -> 0 DDoS, 25 BENIGN  (1.2s)
+rt-detector  | [10:20:28] cap_20261208_102010.pcap: 25 flows -> 0 DDoS, 25 BENIGN  (1.3s)
+rt-detector  | [10:20:43] cap_20261208_102026.pcap: 26 flows -> 0 DDoS, 26 BENIGN  (1.3s)
+rt-detector  | [10:21:01] cap_20261208_102041.pcap: 22 flows -> 0 DDoS, 22 BENIGN  (1.3s)
 $ tail -4 results/traffic_client.log results/traffic_tester.log
 ==> results/traffic_client.log <==
-21:20:20 GET /file_100k.bin ok
-21:20:23 GET /file_1m.bin ok
-21:20:27 GET /file_100k.bin ok
-21:20:28 GET / ok
+10:21:07 GET /file_1m.bin ok
+10:21:10 GET /file_1m.bin ok
+10:21:11 PING ok
+10:21:14 GET /file_1m.bin ok
 
 ==> results/traffic_tester.log <==
-21:20:22 PING ok
-21:20:23 GET /file_1m.bin ok
-21:20:27 GET / ok
-21:20:28 GET / ok
+10:21:10 GET /file_100k.bin ok
+10:21:11 GET /file_100k.bin ok
+10:21:12 PING ok
+10:21:14 GET / ok
 
 ===== Phase 2: detection -> filter test (replayed CICIDS2017 DDoS flow records, no attack tool) =====
 $ compose exec -T detector python3 replay_flows.py --src-ip 10.89.60.30 --rows 20
-Wrote 20 CICIDS2017 DDoS flow records (original source 172.16.0.1) as 10.89.60.30 -> 10.89.60.10 to /shared/replay/replay_20261205_212031.csv
+Wrote 20 CICIDS2017 DDoS flow records (original source 172.16.0.1) as 10.89.60.30 -> 10.89.60.10 to /shared/replay/replay_20261208_102116.csv
 $ compose logs --no-color server | grep -E 'BLOCKED|allow-listed' || echo 'no block yet'
-[server] | [21:20:33] BLOCKED 10.89.60.30: 3 DDoS flows (first alert 2026-12-05 21:20:33) -> added to XDP blocklist
+rt-server  | [10:21:17] BLOCKED 10.89.60.30: 3 DDoS flows (first alert 2026-12-08 10:21:16) -> added to XDP blocklist
 $ compose exec -T server bpftool map dump name blocklist
 [{
         "key": 507271434,
-        "value": 6
+        "value": 5
     }
 ]
 $ tail -5 results/traffic_tester.log
-21:21:21 GET / FAILED
-21:21:27 GET /file_100k.bin FAILED
-21:21:31 GET / FAILED
-21:21:35 GET / FAILED
-21:21:40 GET /file_100k.bin FAILED
+10:22:04 GET /file_1m.bin FAILED
+10:22:09 GET /file_100k.bin FAILED
+10:22:13 GET /file_1m.bin FAILED
+10:22:19 GET / FAILED
+10:22:25 GET / FAILED
 $ tail -5 results/traffic_client.log
-21:21:35 GET / ok
-21:21:36 PING ok
-21:21:37 GET / ok
-21:21:38 PING ok
-21:21:40 GET / ok
+10:22:20 GET / ok
+10:22:21 GET /file_100k.bin ok
+10:22:23 GET /file_1m.bin ok
+10:22:25 GET /file_1m.bin ok
+10:22:26 PING ok
 $ compose logs --no-color server | grep 'XDP:' | tail -2
-[server] | [21:21:37] XDP: passed 1,963  dropped(blocklist) 43  dropped(rate) 0  blocklist {'10.89.60.30': 43}
-[server] | [21:21:42] XDP: passed 1,970  dropped(blocklist) 47  dropped(rate) 0  blocklist {'10.89.60.30': 47}
+rt-server  | [10:22:21] XDP: passed 2,073  dropped(blocklist) 40  dropped(rate) 0  blocklist {'10.89.60.30': 40}
+rt-server  | [10:22:26] XDP: passed 2,172  dropped(blocklist) 43  dropped(rate) 0  blocklist {'10.89.60.30': 43}
 
 ===== Summary =====
-Capture files written: 14; classified: 13
-Live flows classified: 285  ->  BENIGN 285
+Capture files written: 13; classified: 12
+Live flows classified: 242  ->  BENIGN 242
 Live flows per source IP and prediction:
 prediction   BENIGN
 src_ip             
-10.89.60.10       1
-10.89.60.20     164
-10.89.60.30     119
+10.89.60.10       2
+10.89.60.20     143
+10.89.60.30      96
 8.6.0.1           1
-Processing time per capture file (CICFlowMeter + classifier): mean 8.2s, max 19.1s
+Processing time per capture file (CICFlowMeter + classifier): mean 1.3s, max 1.6s
 
 Replayed flow records: 20 -> DDoS 20 (source 10.89.60.30)
 
 Blocklist decisions:
                time action      src_ip  ddos_flows         first_alert    by
-2026-12-05 21:20:33  block 10.89.60.30           3 2026-12-05 21:20:33 agent
+2026-12-08 10:21:17  block 10.89.60.30           3 2026-12-08 10:21:16 agent
 
-XDP counters at the end: passed 1,970, dropped (blocklist) 47, dropped (rate limit) 0; blocklist hits: 10.89.60.30:47
+XDP counters at the end: passed 2,172, dropped (blocklist) 43, dropped (rate limit) 0; blocklist hits: 10.89.60.30:43
 
 Normal-traffic requests per client:
-  client   115 ok, 0 failed
-  tester   70 ok, 18 failed, first failure at 21:20:37
+  client   111 ok, 0 failed
+  tester   64 ok, 15 failed, first failure at 10:21:22
 Containers left running (KEEP=1). Stop with: docker compose down

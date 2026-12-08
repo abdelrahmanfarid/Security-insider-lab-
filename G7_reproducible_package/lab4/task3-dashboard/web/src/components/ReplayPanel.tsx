@@ -1,14 +1,14 @@
 import { FlaskConical } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { useReplay } from "../api";
-import { ActionMessage } from "./ActionMessage";
+import { ActionMessage, NotRunningNote } from "./ActionMessage";
 import { Card } from "./Card";
 
 /**
  * Detection -> filter test without an attack tool: replays real CICIDS2017
  * DDoS flow records with a lab IP as source. No packet is sent.
  */
-export function ReplayPanel() {
+export function ReplayPanel({ live }: { live: boolean }) {
   const replay = useReplay();
   const [ip, setIp] = useState("10.89.60.30");
   const [rows, setRows] = useState(20);
@@ -45,13 +45,13 @@ export function ReplayPanel() {
         </label>
         <button
           type="submit"
-          disabled={replay.isPending}
+          disabled={!live || replay.isPending}
           className="inline-flex items-center gap-1 rounded-lg bg-ink px-3 py-1.5 text-sm text-surface disabled:opacity-40"
         >
           <FlaskConical size={14} aria-hidden /> Run test
         </button>
       </form>
-      <ActionMessage error={replay.error} success={replay.data?.message} />
+      {live ? <ActionMessage error={replay.error} success={replay.data?.message} /> : <NotRunningNote />}
     </Card>
   );
 }

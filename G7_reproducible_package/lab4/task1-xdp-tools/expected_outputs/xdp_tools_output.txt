@@ -1,10 +1,10 @@
 
 ===== Setup: images, network and containers =====
 [victim]# uname -r; . /etc/os-release; echo $PRETTY_NAME; uname -m; nproc
-7.1.4-200.fc44.aarch64
+6.10.14-linuxkit
 Debian GNU/Linux 12 (bookworm)
 aarch64
-4
+10
 [victim]# nohup python3 -m http.server 80 >/dev/null 2>&1 & sleep 1; echo web server started
 web server started
 
@@ -47,12 +47,21 @@ CURRENT XDP PROGRAM STATUS:
 Interface        Prio  Program name      Mode     ID   Tag               Chain actions
 --------------------------------------------------------------------------------------
 lo                     <No XDP program loaded!>
-eth0                   xdp_dispatcher    skb      855  e3b7b46981261844 
- =>              10     xdpfilt_alw_all           864  237d36b65430b6b8  XDP_PASS
+tunl0                  <No XDP program loaded!>
+gre0                   <No XDP program loaded!>
+gretap0                <No XDP program loaded!>
+erspan0                <No XDP program loaded!>
+ip_vti0                <No XDP program loaded!>
+ip6_vti0               <No XDP program loaded!>
+sit0                   <No XDP program loaded!>
+ip6tnl0                <No XDP program loaded!>
+ip6gre0                <No XDP program loaded!>
+eth0                   xdp_dispatcher    skb      528  63e8febd672ce2c6 
+ =>              10     xdpfilt_alw_all           537  c659b72a7e2a5ecd  XDP_PASS
 
 [victim]# xdp-filter ip 10.89.50.20 --mode src
 [attacker]# ping -c 2 -W 1 10.89.50.10 | tail -2 | head -1
-2 packets transmitted, 0 received, 100% packet loss, time 1033ms
+2 packets transmitted, 0 received, 100% packet loss, time 1008ms
 [client]# curl -s -m 3 -o /dev/null -w 'HTTP %{http_code}\n' http://10.89.50.10/ || echo 'curl: no answer'
 HTTP 200
 
@@ -70,7 +79,7 @@ CURRENT XDP-FILTER STATUS:
 Aggregate per-action statistics:
   XDP_ABORTED                                   0 pkts           0 KiB
   XDP_DROP                                      6 pkts           0 KiB
-  XDP_PASS                                     18 pkts           1 KiB
+  XDP_PASS                                     16 pkts           1 KiB
 
 Loaded on interfaces:
                                            Enabled features
@@ -93,38 +102,38 @@ Filtered MAC addresses:
 [attacker]# ping -c 2 -W 1 10.89.50.10 | tail -2 | head -1
 2 packets transmitted, 2 received, 0% packet loss, time 1056ms
 [attacker]# cat /sys/class/net/eth0/address
-06:22:f8:29:7b:4a
-[victim]# xdp-filter ether 06:22:f8:29:7b:4a --mode src
+ae:61:1a:1c:35:39
+[victim]# xdp-filter ether ae:61:1a:1c:35:39 --mode src
 [attacker]# ping -c 2 -W 1 10.89.50.10 | tail -2 | head -1
-2 packets transmitted, 0 received, 100% packet loss, time 1062ms
+2 packets transmitted, 0 received, 100% packet loss, time 1041ms
 [client]# ping -c 2 -W 1 10.89.50.10 | tail -2 | head -1
-2 packets transmitted, 2 received, 0% packet loss, time 1003ms
+2 packets transmitted, 2 received, 0% packet loss, time 1020ms
 [victim]# xdp-filter status | sed -n '/Filtered MAC/,$p'
 Filtered MAC addresses:
                                            Mode             Hit counter
-  06:22:f8:29:7b:4a                        src              2
+  ae:61:1a:1c:35:39                        src              2
 
-[victim]# xdp-filter ether 06:22:f8:29:7b:4a --mode src --remove
+[victim]# xdp-filter ether ae:61:1a:1c:35:39 --mode src --remove
 
 ===== 6. xdp-filter poll: live packet rate of xdp-filter =====
 [attacker]# timeout -s INT 4 ping -i 0.01 -q 10.89.50.10 > /dev/null   (in background)
 (stdbuf -oL: line-buffer the output, otherwise it is lost when timeout stops poll)
 [victim]# timeout -s INT 3 stdbuf -oL xdp-filter poll -i 1000
-Period of 0.253977s ending at 1796499316.832872
-XDP_DROP               9 pkts (         0 pps)           0 KiB (     0 Mbits/s)
-XDP_PASS              54 pkts (        83 pps)           4 KiB (     0 Mbits/s)
+Period of 0.256059s ending at 1796728326.495729
+XDP_DROP               8 pkts (         0 pps)           0 KiB (     0 Mbits/s)
+XDP_PASS              48 pkts (        82 pps)           4 KiB (     0 Mbits/s)
 XDP_TX                 0 pkts (         0 pps)           0 KiB (     0 Mbits/s)
 XDP_REDIRECT           0 pkts (         0 pps)           0 KiB (     0 Mbits/s)
 
-Period of 1.005343s ending at 1796499317.838228
-XDP_DROP               9 pkts (         0 pps)           0 KiB (     0 Mbits/s)
-XDP_PASS             136 pkts (        82 pps)          12 KiB (     0 Mbits/s)
+Period of 1.002093s ending at 1796728327.497820
+XDP_DROP               8 pkts (         0 pps)           0 KiB (     0 Mbits/s)
+XDP_PASS             130 pkts (        82 pps)          11 KiB (     0 Mbits/s)
 XDP_TX                 0 pkts (         0 pps)           0 KiB (     0 Mbits/s)
 XDP_REDIRECT           0 pkts (         0 pps)           0 KiB (     0 Mbits/s)
 
-Period of 1.005829s ending at 1796499318.844051
-XDP_DROP               9 pkts (         0 pps)           0 KiB (     0 Mbits/s)
-XDP_PASS             217 pkts (        81 pps)          20 KiB (     0 Mbits/s)
+Period of 1.001809s ending at 1796728328.499630
+XDP_DROP               8 pkts (         0 pps)           0 KiB (     0 Mbits/s)
+XDP_PASS             210 pkts (        80 pps)          19 KiB (     0 Mbits/s)
 XDP_TX                 0 pkts (         0 pps)           0 KiB (     0 Mbits/s)
 XDP_REDIRECT           0 pkts (         0 pps)           0 KiB (     0 Mbits/s)
 
@@ -134,8 +143,17 @@ XDP_REDIRECT           0 pkts (         0 pps)           0 KiB (     0 Mbits/s)
 Interface        Prio  Program name      Mode     ID   Tag               Chain actions
 --------------------------------------------------------------------------------------
 lo                     <No XDP program loaded!>
-eth0                   xdp_dispatcher    skb      855  e3b7b46981261844 
- =>              10     xdpfilt_alw_all           864  237d36b65430b6b8  XDP_PASS
+tunl0                  <No XDP program loaded!>
+gre0                   <No XDP program loaded!>
+gretap0                <No XDP program loaded!>
+erspan0                <No XDP program loaded!>
+ip_vti0                <No XDP program loaded!>
+ip6_vti0               <No XDP program loaded!>
+sit0                   <No XDP program loaded!>
+ip6tnl0                <No XDP program loaded!>
+ip6gre0                <No XDP program loaded!>
+eth0                   xdp_dispatcher    skb      528  63e8febd672ce2c6 
+ =>              10     xdpfilt_alw_all           537  c659b72a7e2a5ecd  XDP_PASS
 
 
 ===== 8. xdpdump --rx-capture entry,exit: capture with the XDP verdict =====
@@ -146,29 +164,25 @@ ping sent
 [client]# curl -s -m 3 -o /dev/null -w 'HTTP %{http_code}\n' http://10.89.50.10/ || echo 'curl: no answer'
 HTTP 200
 [victim]# cat /tmp/xdpdump.txt
-listening on eth0, ingress XDP program ID 864 func xdpfilt_alw_all, capture mode entry/exit, capture size 262144 bytes
-1796499323.365334460: xdpfilt_alw_all()@entry: packet size 98 bytes on if_index 2, rx queue 0, id 1
-1796499323.365354710: xdpfilt_alw_all()@exit[DROP]: packet size 98 bytes on if_index 2, rx queue 0, id 1
-1796499324.526406122: xdpfilt_alw_all()@entry: packet size 74 bytes on if_index 2, rx queue 0, id 2
-1796499324.526423622: xdpfilt_alw_all()@exit[PASS]: packet size 74 bytes on if_index 2, rx queue 0, id 2
-1796499324.526452830: xdpfilt_alw_all()@entry: packet size 66 bytes on if_index 2, rx queue 0, id 3
-1796499324.526458330: xdpfilt_alw_all()@exit[PASS]: packet size 66 bytes on if_index 2, rx queue 0, id 3
-1796499324.526498747: xdpfilt_alw_all()@entry: packet size 141 bytes on if_index 2, rx queue 0, id 4
-1796499324.526505080: xdpfilt_alw_all()@exit[PASS]: packet size 141 bytes on if_index 2, rx queue 0, id 4
-1796499324.530034539: xdpfilt_alw_all()@entry: packet size 66 bytes on if_index 2, rx queue 0, id 5
-1796499324.530048664: xdpfilt_alw_all()@exit[PASS]: packet size 66 bytes on if_index 2, rx queue 0, id 5
-1796499324.530076539: xdpfilt_alw_all()@entry: packet size 66 bytes on if_index 2, rx queue 0, id 6
-1796499324.530080122: xdpfilt_alw_all()@exit[PASS]: packet size 66 bytes on if_index 2, rx queue 0, id 6
-1796499324.530114247: xdpfilt_alw_all()@entry: packet size 66 bytes on if_index 2, rx queue 0, id 7
-1796499324.530125455: xdpfilt_alw_all()@exit[PASS]: packet size 66 bytes on if_index 2, rx queue 0, id 7
-1796499325.539705035: xdpfilt_alw_all()@entry: packet size 70 bytes on if_index 2, rx queue 0, id 8
-1796499325.539766368: xdpfilt_alw_all()@exit[PASS]: packet size 70 bytes on if_index 2, rx queue 0, id 8
-1796499326.055007991: xdpfilt_alw_all()@entry: packet size 70 bytes on if_index 2, rx queue 0, id 9
-1796499326.055075991: xdpfilt_alw_all()@exit[PASS]: packet size 70 bytes on if_index 2, rx queue 0, id 9
-1796499327.074985071: xdpfilt_alw_all()@entry: packet size 70 bytes on if_index 2, rx queue 0, id 10
-1796499327.075042321: xdpfilt_alw_all()@exit[PASS]: packet size 70 bytes on if_index 2, rx queue 0, id 10
+listening on eth0, ingress XDP program ID 537 func xdpfilt_alw_all, capture mode entry/exit, capture size 262144 bytes
+1796728332.088403479: xdpfilt_alw_all()@entry: packet size 98 bytes on if_index 11, rx queue 0, id 1
+1796728332.088424520: xdpfilt_alw_all()@exit[DROP]: packet size 98 bytes on if_index 11, rx queue 0, id 1
+1796728333.184713475: xdpfilt_alw_all()@entry: packet size 74 bytes on if_index 11, rx queue 0, id 2
+1796728333.184730558: xdpfilt_alw_all()@exit[PASS]: packet size 74 bytes on if_index 11, rx queue 0, id 2
+1796728333.184775183: xdpfilt_alw_all()@entry: packet size 66 bytes on if_index 11, rx queue 0, id 3
+1796728333.184779600: xdpfilt_alw_all()@exit[PASS]: packet size 66 bytes on if_index 11, rx queue 0, id 3
+1796728333.184828891: xdpfilt_alw_all()@entry: packet size 141 bytes on if_index 11, rx queue 0, id 4
+1796728333.184836058: xdpfilt_alw_all()@exit[PASS]: packet size 141 bytes on if_index 11, rx queue 0, id 4
+1796728333.186684600: xdpfilt_alw_all()@entry: packet size 66 bytes on if_index 11, rx queue 0, id 5
+1796728333.186694266: xdpfilt_alw_all()@exit[PASS]: packet size 66 bytes on if_index 11, rx queue 0, id 5
+1796728333.186715600: xdpfilt_alw_all()@entry: packet size 66 bytes on if_index 11, rx queue 0, id 6
+1796728333.186721891: xdpfilt_alw_all()@exit[PASS]: packet size 66 bytes on if_index 11, rx queue 0, id 6
+1796728333.186746558: xdpfilt_alw_all()@entry: packet size 66 bytes on if_index 11, rx queue 0, id 7
+1796728333.186755975: xdpfilt_alw_all()@exit[PASS]: packet size 66 bytes on if_index 11, rx queue 0, id 7
+1796728333.186769308: xdpfilt_alw_all()@entry: packet size 66 bytes on if_index 11, rx queue 0, id 8
+1796728333.186772891: xdpfilt_alw_all()@exit[PASS]: packet size 66 bytes on if_index 11, rx queue 0, id 8
 
-20 packets captured
+16 packets captured
 0 packets dropped by perf ring
 [victim]# xdp-filter ip 10.89.50.20 --mode src --remove
 
@@ -177,12 +191,12 @@ listening on eth0, ingress XDP program ID 864 func xdpfilt_alw_all, capture mode
 [client]# ping -c 1 -W 1 10.89.50.10 > /dev/null; echo ping sent
 ping sent
 [victim]# cat /tmp/xdpdump_hex.txt
-listening on eth0, ingress XDP program ID 864 func xdpfilt_alw_all, capture mode entry, capture size 262144 bytes
-1796499330.373334851: xdpfilt_alw_all()@entry: packet size 98 bytes, captured 98 bytes on if_index 2, rx queue 0, id 1
-  0x0000:  de 5c 81 4a e6 05 fa 57 3d 21 89 d6 08 00 45 00  .\.J...W=!....E.
-  0x0010:  00 54 48 4f 40 00 40 01 79 80 0a 59 32 1e 0a 59  .THO@.@.y..Y2..Y
-  0x0020:  32 0a 08 00 0f 13 00 0f 00 01 82 67 14 6b 00 00  2..........g.k..
-  0x0030:  00 00 84 37 0f 00 00 00 00 00 10 11 12 13 14 15  ...7............
+listening on eth0, ingress XDP program ID 537 func xdpfilt_alw_all, capture mode entry, capture size 262144 bytes
+1796728339.090144696: xdpfilt_alw_all()@entry: packet size 98 bytes, captured 98 bytes on if_index 11, rx queue 0, id 1
+  0x0000:  52 cd f4 1b a1 29 5e d2 6e 9b 3f 5f 08 00 45 00  R....)^.n.?_..E.
+  0x0010:  00 54 b8 aa 40 00 40 01 09 25 0a 59 32 1e 0a 59  .T..@.@..%.Y2..Y
+  0x0020:  32 0a 08 00 d3 97 00 1b 00 01 14 e6 17 6b 00 00  2............k..
+  0x0030:  00 00 39 28 00 00 00 00 00 00 10 11 12 13 14 15  ..9(............
   0x0040:  16 17 18 19 1a 1b 1c 1d 1e 1f 20 21 22 23 24 25  .......... !"#$%
   0x0050:  26 27 28 29 2a 2b 2c 2d 2e 2f 30 31 32 33 34 35  &'()*+,-./012345
   0x0060:  36 37                                            67
@@ -196,33 +210,34 @@ listening on eth0, ingress XDP program ID 864 func xdpfilt_alw_all, capture mode
 HTTP 200
 [victim]# cat /tmp/xdpdump_tcpdump.txt
 reading from file -, link-type EN10MB (Ethernet), snapshot length 262144
-19:35:35.359757 IP 10.89.50.30.46588 > 10.89.50.10.80: Flags [S], seq 579914061, win 64240, options [mss 1460,sackOK,TS val 1743437062 ecr 0,nop,wscale 10], length 0
-19:35:35.359803 IP 10.89.50.30.46588 > 10.89.50.10.80: Flags [.], ack 3667697055, win 63, options [nop,nop,TS val 1743437062 ecr 4162991296], length 0
-19:35:35.359855 IP 10.89.50.30.46588 > 10.89.50.10.80: Flags [P.], seq 0:75, ack 1, win 63, options [nop,nop,TS val 1743437063 ecr 4162991296], length 75: HTTP: GET / HTTP/1.1
-19:35:35.363145 IP 10.89.50.30.46588 > 10.89.50.10.80: Flags [.], ack 156, win 63, options [nop,nop,TS val 1743437066 ecr 4162991300], length 0
-19:35:35.363188 IP 10.89.50.30.46588 > 10.89.50.10.80: Flags [.], ack 723, win 63, options [nop,nop,TS val 1743437066 ecr 4162991300], length 0
-19:35:35.363240 IP 10.89.50.30.46588 > 10.89.50.10.80: Flags [F.], seq 75, ack 723, win 63, options [nop,nop,TS val 1743437066 ecr 4162991300], length 0
-19:35:35.363292 IP 10.89.50.30.46588 > 10.89.50.10.80: Flags [.], ack 724, win 63, options [nop,nop,TS val 1743437066 ecr 4162991300], length 0
+11:12:24.098514 IP 10.89.50.30.48210 > 10.89.50.10.80: Flags [S], seq 2609372092, win 64240, options [mss 1460,sackOK,TS val 3653030516 ecr 0,nop,wscale 7], length 0
+11:12:24.098597 IP 10.89.50.30.48210 > 10.89.50.10.80: Flags [.], ack 1694807784, win 502, options [nop,nop,TS val 3653030517 ecr 3864485995], length 0
+11:12:24.098660 IP 10.89.50.30.48210 > 10.89.50.10.80: Flags [P.], seq 0:75, ack 1, win 502, options [nop,nop,TS val 3653030517 ecr 3864485995], length 75: HTTP: GET / HTTP/1.1
+11:12:24.100520 IP 10.89.50.30.48210 > 10.89.50.10.80: Flags [.], ack 156, win 501, options [nop,nop,TS val 3653030519 ecr 3864485996], length 0
+11:12:24.100560 IP 10.89.50.30.48210 > 10.89.50.10.80: Flags [.], ack 782, win 497, options [nop,nop,TS val 3653030519 ecr 3864485997], length 0
+11:12:24.100588 IP 10.89.50.30.48210 > 10.89.50.10.80: Flags [F.], seq 75, ack 782, win 497, options [nop,nop,TS val 3653030519 ecr 3864485997], length 0
+11:12:24.100606 IP 10.89.50.30.48210 > 10.89.50.10.80: Flags [.], ack 783, win 497, options [nop,nop,TS val 3653030519 ecr 3864485997], length 0
 [victim]# timeout -s INT 4 xdpdump -i eth0 -w /xdp/results/xdpdump_capture.pcap > /tmp/xdpdump_w.txt 2>&1   (in background)
 [client]# ping -c 2 -W 1 10.89.50.10 > /dev/null; echo 2 pings sent
 2 pings sent
 [client]# curl -s -m 3 -o /dev/null -w 'HTTP %{http_code}\n' http://10.89.50.10/ || echo 'curl: no answer'
 HTTP 200
 [victim]# cat /tmp/xdpdump_w.txt; ls -l /xdp/results/xdpdump_capture.pcap; tcpdump -r /xdp/results/xdpdump_capture.pcap -n 2>&1 | head -12
-listening on eth0, ingress XDP program ID 864 func xdpfilt_alw_all, capture mode entry, capture size 262144 bytes
+listening on eth0, ingress XDP program ID 537 func xdpfilt_alw_all, capture mode entry, capture size 262144 bytes
 
-8 packets captured
+9 packets captured
 0 packets dropped by perf ring
--rw-r--r--. 1 root root 1808 Dec  5 19:35 /xdp/results/xdpdump_capture.pcap
+-rw------- 1 root root 1920 Dec  8 11:12 /xdp/results/xdpdump_capture.pcap
 reading from file /xdp/results/xdpdump_capture.pcap, link-type EN10MB (Ethernet), snapshot length 262144
-19:35:40.368636 IP 10.89.50.30 > 10.89.50.10: ICMP echo request, id 19, seq 1, length 64
-19:35:41.414648 IP 10.89.50.30 > 10.89.50.10: ICMP echo request, id 19, seq 2, length 64
-19:35:41.574591 IP 10.89.50.30.46594 > 10.89.50.10.80: Flags [S], seq 3976044387, win 64240, options [mss 1460,sackOK,TS val 3165844268 ecr 0,nop,wscale 10], length 0
-19:35:41.574620 IP 10.89.50.30.46594 > 10.89.50.10.80: Flags [.], ack 901280517, win 63, options [nop,nop,TS val 3165844268 ecr 3538373454], length 0
-19:35:41.574658 IP 10.89.50.30.46594 > 10.89.50.10.80: Flags [P.], seq 0:75, ack 1, win 63, options [nop,nop,TS val 3165844268 ecr 3538373454], length 75: HTTP: GET / HTTP/1.1
-19:35:41.577818 IP 10.89.50.30.46594 > 10.89.50.10.80: Flags [F.], seq 75, ack 724, win 63, options [nop,nop,TS val 3165844271 ecr 3538373457], length 0
-19:35:41.577757 IP 10.89.50.30.46594 > 10.89.50.10.80: Flags [.], ack 156, win 63, options [nop,nop,TS val 3165844271 ecr 3538373457], length 0
-19:35:41.577775 IP 10.89.50.30.46594 > 10.89.50.10.80: Flags [.], ack 723, win 63, options [nop,nop,TS val 3165844271 ecr 3538373457], length 0
+11:12:29.076397 IP 10.89.50.30 > 10.89.50.10: ICMP echo request, id 28, seq 1, length 64
+11:12:30.092995 IP 10.89.50.30 > 10.89.50.10: ICMP echo request, id 28, seq 2, length 64
+11:12:30.193608 IP 10.89.50.30.35996 > 10.89.50.10.80: Flags [.], ack 3929171906, win 501, options [nop,nop,TS val 3653036902 ecr 3864492380], length 0
+11:12:30.193645 IP 10.89.50.30.35996 > 10.89.50.10.80: Flags [.], ack 627, win 497, options [nop,nop,TS val 3653036902 ecr 3864492380], length 0
+11:12:30.191670 IP 10.89.50.30.35996 > 10.89.50.10.80: Flags [S], seq 1362044473, win 64240, options [mss 1460,sackOK,TS val 3653036900 ecr 0,nop,wscale 7], length 0
+11:12:30.191713 IP 10.89.50.30.35996 > 10.89.50.10.80: Flags [.], ack 4294967142, win 502, options [nop,nop,TS val 3653036900 ecr 3864492378], length 0
+11:12:30.191782 IP 10.89.50.30.35996 > 10.89.50.10.80: Flags [P.], seq 4294967221:0, ack 4294967142, win 502, options [nop,nop,TS val 3653036900 ecr 3864492378], length 75: HTTP: GET / HTTP/1.1
+11:12:30.193674 IP 10.89.50.30.35996 > 10.89.50.10.80: Flags [F.], seq 0, ack 627, win 497, options [nop,nop,TS val 3653036902 ecr 3864492380], length 0
+11:12:30.193684 IP 10.89.50.30.35996 > 10.89.50.10.80: Flags [.], ack 628, win 497, options [nop,nop,TS val 3653036902 ecr 3864492380], length 0
 
 ===== 11. README example 1: filter all packets arriving on port 80 =====
 [victim]# xdp-filter unload eth0
@@ -233,7 +248,7 @@ HTTP 000
 curl: no answer
 (the port rule only matches TCP/UDP, so ICMP still passes)
 [client]# ping -c 2 -W 1 10.89.50.10 | tail -2 | head -1
-2 packets transmitted, 2 received, 0% packet loss, time 1033ms
+2 packets transmitted, 2 received, 0% packet loss, time 1010ms
 (no program variant has exactly tcp+udp, so xdp-filter picks the smallest one that has both: xdpfilt_alw_all)
 [victim]# xdp-filter status | sed -n '/Loaded on/,/Filtered IP/p'
 Loaded on interfaces:
@@ -248,8 +263,8 @@ Filtered ports:
 Filtered IP addresses:
 (with -f tcp only, the smaller xdpfilt_alw_tcp variant is loaded)
 [victim]# xdp-filter unload eth0 && xdp-filter load -m skb eth0 -f tcp && xdp-loader status | tail -3
-eth0                   xdp_dispatcher    skb      923  e3b7b46981261844 
- =>              10     xdpfilt_alw_tcp           932  235c34f66e3674d5  XDP_PASS
+eth0                   xdp_dispatcher    skb      596  63e8febd672ce2c6 
+ =>              10     xdpfilt_alw_tcp           605  62d775234eb942ff  XDP_PASS
 
 [victim]# xdp-filter port 80
 [client]# curl -s -m 3 -o /dev/null -w 'HTTP %{http_code}\n' http://10.89.50.10/ || echo 'curl: no answer'
@@ -261,15 +276,15 @@ curl: no answer
 [victim]# xdp-filter load -m skb eth0 -f ipv4 -p deny
 [victim]# xdp-filter ip 10.89.50.30 -m src
 [victim]# xdp-loader status | tail -3
-eth0                   xdp_dispatcher    skb      945  e3b7b46981261844 
- =>              10     xdpfilt_dny_ip            954  341da195fdd2bb12  XDP_PASS
+eth0                   xdp_dispatcher    skb      618  63e8febd672ce2c6 
+ =>              10     xdpfilt_dny_ip            627  2301e456a101ed36  XDP_PASS
 
 [client]# ping -c 2 -W 1 10.89.50.10 | tail -2 | head -1
-2 packets transmitted, 2 received, 0% packet loss, time 1037ms
+2 packets transmitted, 2 received, 0% packet loss, time 1066ms
 [client]# curl -s -m 3 -o /dev/null -w 'HTTP %{http_code}\n' http://10.89.50.10/ || echo 'curl: no answer'
 HTTP 200
 [attacker]# ping -c 2 -W 1 10.89.50.10 | tail -2 | head -1
-2 packets transmitted, 0 received, 100% packet loss, time 1023ms
+2 packets transmitted, 0 received, 100% packet loss, time 1037ms
 [attacker]# curl -s -m 3 -o /dev/null -w 'HTTP %{http_code}\n' http://10.89.50.10/ || echo 'curl: no answer'
 HTTP 000
 curl: no answer
@@ -277,29 +292,29 @@ curl: no answer
 ===== 13. README example 3: deny policy - allow a source IP OR destination port 80 =====
 [victim]# xdp-filter unload eth0
 (xdp-filter also checks ARP sender IPs, so the attacker's ARP would be dropped; pin neighbour entries first)
-[attacker]# ip neigh replace 10.89.50.10 lladdr de:5c:81:4a:e6:05 dev eth0 nud permanent
-[victim]# ip neigh replace 10.89.50.20 lladdr 06:22:f8:29:7b:4a dev eth0 nud permanent
+[attacker]# ip neigh replace 10.89.50.10 lladdr 52:cd:f4:1b:a1:29 dev eth0 nud permanent
+[victim]# ip neigh replace 10.89.50.20 lladdr ae:61:1a:1c:35:39 dev eth0 nud permanent
 [victim]# xdp-filter load -m skb eth0 -f ipv4,tcp -p deny
 [victim]# xdp-filter port 80
 [victim]# xdp-filter ip 10.89.50.30 -m src
 (client: allowed by its IP (ping and HTTP))
 [client]# ping -c 2 -W 1 10.89.50.10 | tail -2 | head -1
-2 packets transmitted, 2 received, 0% packet loss, time 1007ms
+2 packets transmitted, 2 received, 0% packet loss, time 1038ms
 [client]# curl -s -m 3 -o /dev/null -w 'HTTP %{http_code}\n' http://10.89.50.10/ || echo 'curl: no answer'
 HTTP 200
 (attacker: only TCP to port 80 is allowed)
 [attacker]# curl -s -m 3 -o /dev/null -w 'HTTP %{http_code}\n' http://10.89.50.10/ || echo 'curl: no answer'
 HTTP 200
 [attacker]# ping -c 2 -W 1 10.89.50.10 | tail -2 | head -1
-2 packets transmitted, 0 received, 100% packet loss, time 1064ms
+2 packets transmitted, 0 received, 100% packet loss, time 1045ms
 [victim]# xdp-filter status | sed -n '/Aggregate/,/XDP_PASS/p;/Filtered ports/,$p'
 Aggregate per-action statistics:
   XDP_ABORTED                                   0 pkts           0 KiB
-  XDP_DROP                                      5 pkts           0 KiB
-  XDP_PASS                                     14 pkts           1 KiB
+  XDP_DROP                                      2 pkts           0 KiB
+  XDP_PASS                                     15 pkts           1 KiB
 Filtered ports:
                                            Mode             Hit counter
-  80                                       dst,tcp,udp      6
+  80                                       dst,tcp,udp      7
 
 Filtered IP addresses:
                                            Mode             Hit counter
@@ -320,19 +335,28 @@ CURRENT XDP PROGRAM STATUS:
 Interface        Prio  Program name      Mode     ID   Tag               Chain actions
 --------------------------------------------------------------------------------------
 lo                     <No XDP program loaded!>
-eth0                   xdp_dispatcher    skb      1011 e3b7b46981261844 
- =>              10     xdpfilt_alw_all           998  237d36b65430b6b8  XDP_PASS
- =>              50     xdp_ddos_filter           1020 954bef62b7f7210a  XDP_PASS
+tunl0                  <No XDP program loaded!>
+gre0                   <No XDP program loaded!>
+gretap0                <No XDP program loaded!>
+erspan0                <No XDP program loaded!>
+ip_vti0                <No XDP program loaded!>
+ip6_vti0               <No XDP program loaded!>
+sit0                   <No XDP program loaded!>
+ip6tnl0                <No XDP program loaded!>
+ip6gre0                <No XDP program loaded!>
+eth0                   xdp_dispatcher    skb      684  63e8febd672ce2c6 
+ =>              10     xdpfilt_alw_all           671  c659b72a7e2a5ecd  XDP_PASS
+ =>              50     xdp_ddos_filter           693  51a56868d427fb28  XDP_PASS
 
 [victim]# timeout -s INT 3 xdpdump -i eth0 --rx-capture entry,exit -p xdpfilt_alw_all,xdp_ddos_filter > /tmp/xdpdump_p.txt 2>&1   (in background)
 [client]# ping -c 1 -W 1 10.89.50.10 > /dev/null; echo ping sent
 ping sent
 [victim]# cat /tmp/xdpdump_p.txt
-listening on eth0, ingress XDP program ID 998 func xdpfilt_alw_all, ID 1020 func xdp_ddos_filter, capture mode entry/exit, capture size 262144 bytes
-1796499368.358847894: xdpfilt_alw_all()@entry: packet size 98 bytes on if_index 2, rx queue 0, id 1
-1796499368.358867603: xdpfilt_alw_all()@exit[PASS]: packet size 98 bytes on if_index 2, rx queue 0, id 1
-1796499368.358871603: xdp_ddos_filter()@entry: packet size 98 bytes on if_index 2, rx queue 0, id 1
-1796499368.358890311: xdp_ddos_filter()@exit[PASS]: packet size 98 bytes on if_index 2, rx queue 0, id 1
+listening on eth0, ingress XDP program ID 671 func xdpfilt_alw_all, ID 693 func xdp_ddos_filter, capture mode entry/exit, capture size 262144 bytes
+1796728374.079680047: xdpfilt_alw_all()@entry: packet size 98 bytes on if_index 11, rx queue 0, id 1
+1796728374.079697380: xdpfilt_alw_all()@exit[PASS]: packet size 98 bytes on if_index 11, rx queue 0, id 1
+1796728374.079702047: xdp_ddos_filter()@entry: packet size 98 bytes on if_index 11, rx queue 0, id 1
+1796728374.079709630: xdp_ddos_filter()@exit[PASS]: packet size 98 bytes on if_index 11, rx queue 0, id 1
 
 4 packets captured
 0 packets dropped by perf ring
@@ -340,18 +364,18 @@ listening on eth0, ingress XDP program ID 998 func xdpfilt_alw_all, ID 1020 func
 [client]# curl -s -m 3 -o /dev/null -w 'HTTP %{http_code}\n' http://10.89.50.10/ || echo 'curl: no answer'
 HTTP 200
 [attacker]# grep transmitted /tmp/hping.txt
-2268373 packets transmitted, 0 packets received, 100% packet loss
+3141954 packets transmitted, 0 packets received, 100% packet loss
 [victim]# python3 /xdp/stats.py
 passed                      5,009
 dropped (blocklist)             0
-dropped (rate limit)    2,265,873
+dropped (rate limit)    3,139,454
 [victim]# xdp-filter status | sed -n '1,6p'
 CURRENT XDP-FILTER STATUS:
 
 Aggregate per-action statistics:
   XDP_ABORTED                                   0 pkts           0 KiB
   XDP_DROP                                      0 pkts           0 KiB
-  XDP_PASS                                2270882 pkts      119753 KiB
+  XDP_PASS                                3144463 pkts      165821 KiB
 
 ===== 15. Unload everything; xdpdump without an XDP program (libpcap fallback) =====
 [victim]# xdp-filter unload eth0 && xdp-loader unload eth0 --all && xdp-loader status
@@ -360,6 +384,15 @@ CURRENT XDP PROGRAM STATUS:
 Interface        Prio  Program name      Mode     ID   Tag               Chain actions
 --------------------------------------------------------------------------------------
 lo                     <No XDP program loaded!>
+tunl0                  <No XDP program loaded!>
+gre0                   <No XDP program loaded!>
+gretap0                <No XDP program loaded!>
+erspan0                <No XDP program loaded!>
+ip_vti0                <No XDP program loaded!>
+ip6_vti0               <No XDP program loaded!>
+sit0                   <No XDP program loaded!>
+ip6tnl0                <No XDP program loaded!>
+ip6gre0                <No XDP program loaded!>
 eth0                   <No XDP program loaded!>
 
 [victim]# timeout -s INT 3 xdpdump -i eth0 > /tmp/xdpdump_pcap.txt 2>&1   (in background)
@@ -369,27 +402,26 @@ ping sent
 WARNING: Specified interface does not have an XDP program loaded,
          capturing in legacy mode!
 listening on eth0, link-type EN10MB (Ethernet), capture size 262144 bytes
-1796499380.618689: packet size 90 bytes on if_name "eth0"
-1796499381.577278: packet size 98 bytes on if_name "eth0"
-1796499381.577297: packet size 98 bytes on if_name "eth0"
+1796728386.557024: packet size 98 bytes on if_name "eth0"
+1796728386.557046: packet size 98 bytes on if_name "eth0"
 
-3 packets captured
+2 packets captured
 0 packets dropped by kernel
 
 ===== 16. xdp-bench drop during a SYN flood (generic mode) =====
 [attacker]# timeout -s INT 9 hping3 -S -p 80 --flood 10.89.50.10 > /tmp/hping.txt 2>&1   (in background)
 [victim]# timeout -s INT 7 xdp-bench drop -m skb eth0
-Dropping packets on eth0 (ifindex 2; driver veth)
-Summary                    271159 rx/s                  0 err/s        
-Summary                    272541 rx/s                  0 err/s        
-Summary                    276557 rx/s                  0 err/s        
+Dropping packets on eth0 (ifindex 11; driver veth)
+Summary                    639346 rx/s                  0 err/s        
+Summary                    665374 rx/s                  0 err/s        
+Summary                    665878 rx/s                  0 err/s        
 
-Summary                    271158 rx/s                  0 err/s        
+Summary                    652804 rx/s                  0 err/s        
   Duration            : 7.0s
-  Packets received    : 1904684   
-  Average packets/s   : 272708    
-  Rx dropped          : 1904684   
+  Packets received    : 4589538   
+  Average packets/s   : 653643    
+  Rx dropped          : 4589538   
 [victim]# xdp-loader status | tail -3
-lo                     <No XDP program loaded!>
+ip6gre0                <No XDP program loaded!>
 eth0                   <No XDP program loaded!>
 

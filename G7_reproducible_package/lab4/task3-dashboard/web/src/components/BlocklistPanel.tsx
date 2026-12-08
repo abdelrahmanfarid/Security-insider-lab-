@@ -2,12 +2,16 @@ import { ShieldBan, ShieldOff } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { useBlock, useBlocklist, useUnblock } from "../api";
 import { clock, fmtFull } from "../format";
-import { ActionMessage } from "./ActionMessage";
+import { ActionMessage, NotRunningNote } from "./ActionMessage";
 import { Card } from "./Card";
 import { StatusBadge } from "./StatusBadge";
 
-/** Blocked sources (from the XDP map), operator block/unblock, and the history. */
-export function BlocklistPanel({ allow }: { allow: string[] }) {
+/**
+ * Blocked sources (from the XDP map), operator block/unblock, and the history.
+ * The controls are only enabled while the cycle runs (`live`): the filter agent
+ * carries the actions out, and the API refuses them otherwise.
+ */
+export function BlocklistPanel({ allow, live }: { allow: string[]; live: boolean }) {
   const { data } = useBlocklist();
   const block = useBlock();
   const unblock = useUnblock();
@@ -37,9 +41,9 @@ export function BlocklistPanel({ allow }: { allow: string[] }) {
               </div>
               <button
                 type="button"
-                disabled={unblock.isPending}
+                disabled={!live || unblock.isPending}
                 onClick={() => unblock.mutate(b.ip)}
-                className="inline-flex items-center gap-1 rounded-lg border border-line px-2 py-1 text-xs hover:bg-page disabled:opacity-50"
+                className="inline-flex items-center gap-1 rounded-lg border border-line px-2 py-1 text-xs hover:bg-page disabled:cursor-not-allowed disabled:opacity-50"
               >
                 <ShieldOff size={14} aria-hidden /> Unblock
               </button>
@@ -60,13 +64,17 @@ export function BlocklistPanel({ allow }: { allow: string[] }) {
         />
         <button
           type="submit"
-          disabled={!ip.trim() || block.isPending}
+          disabled={!live || !ip.trim() || block.isPending}
           className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-ink px-3 py-1 text-sm text-surface disabled:opacity-40"
         >
           <ShieldBan size={14} aria-hidden /> Block
         </button>
       </form>
-      <ActionMessage error={block.error ?? unblock.error} success={block.data?.message ?? unblock.data?.message} />
+      {live ? (
+        <ActionMessage error={block.error ?? unblock.error} success={block.data?.message ?? unblock.data?.message} />
+      ) : (
+        <NotRunningNote />
+      )}
 
       {data && data.events.length > 0 && (
         <details className="mt-3 text-xs">

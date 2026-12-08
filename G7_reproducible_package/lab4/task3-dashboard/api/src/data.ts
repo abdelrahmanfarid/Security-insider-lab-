@@ -71,6 +71,15 @@ function stage(last: Date | null, windowS: number): StageStatus {
   return { lastActivity: last.toISOString(), ageS, live: ageS <= windowS };
 }
 
+/**
+ * Status of the filter stage: live if the filter agent rewrote filter_state.json
+ * within the last LIVE_WINDOW_S.filter seconds (it does so every 5 s).
+ * Operator actions are only accepted while it is live.
+ */
+export async function filterStage(): Promise<StageStatus> {
+  return stage(await mtime("filter_state.json"), LIVE_WINDOW_S.filter);
+}
+
 const num = (v: string | undefined): number => (v === undefined || v === "" ? 0 : Number(v));
 
 function toFlow(r: Row): Flow {
@@ -116,20 +125,19 @@ export async function filterState(): Promise<FilterState | null> {
 }
 
 export async function overview(): Promise<Overview> {
-  const [all, state, pcaps, flowFiles, predMtime, stateMtime] = await Promise.all([
+  const [all, state, pcaps, flowFiles, predMtime, filter] = await Promise.all([
     flows(),
     filterState(),
     newestIn("captures", ".pcap"),
     newestIn("flows", ".csv"),
     mtime("predictions.csv"),
-    mtime("filter_state.json"),
+    filterStage(),
   ]);
   const live = all.filter((f) => !f.source.startsWith("replay:"));
   const perFile = new Map<string, number>();
   for (const f of live) perFile.set(f.source, f.processingS);
   const times = [...perFile.values()];
 
-  const filter = stage(stateMtime, LIVE_WINDOW_S.filter);
   return {
     generatedAt: new Date().toISOString(),
     live: filter.live,

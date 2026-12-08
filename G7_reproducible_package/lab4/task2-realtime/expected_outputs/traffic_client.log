@@ -1,202 +1,170 @@
-21:18:20 client starting normal traffic to 10.89.60.10
-21:18:20 GET /file_1m.bin ok
-21:18:22 GET / ok
-21:18:25 GET / ok
-21:18:28 GET / ok
-21:18:29 GET / ok
-21:18:32 GET / ok
-21:18:33 GET / ok
-21:18:35 GET / ok
-21:18:37 GET /file_100k.bin ok
-21:18:39 GET /file_1m.bin ok
-21:18:42 GET /file_100k.bin ok
-21:18:45 GET /file_1m.bin ok
-21:18:46 GET / ok
-21:18:49 GET / ok
-21:18:50 PING ok
-21:18:52 GET / ok
-21:18:53 PING ok
-21:18:56 GET / ok
-21:18:58 GET /file_100k.bin ok
-21:19:01 GET /file_100k.bin ok
-21:19:03 GET / ok
-21:19:04 GET / ok
-21:19:07 GET / ok
-21:19:09 GET / ok
-21:19:12 GET / ok
-21:19:13 GET /file_100k.bin ok
-21:19:16 GET /file_1m.bin ok
-21:19:17 GET / ok
-21:19:18 GET / ok
-21:19:19 GET / ok
-21:19:23 GET /file_100k.bin ok
-21:19:24 GET / ok
-21:19:25 PING ok
-21:19:26 GET /file_100k.bin ok
-21:19:27 GET / ok
-21:19:28 PING ok
-21:19:29 GET /file_100k.bin ok
-21:19:30 GET / ok
-21:19:31 PING ok
-21:19:34 GET /file_1m.bin ok
-21:19:35 GET / ok
-21:19:38 GET /file_100k.bin ok
-21:19:39 PING ok
-21:19:41 GET /file_100k.bin ok
-21:19:42 PING ok
-21:19:44 GET /file_1m.bin ok
-21:19:46 GET / ok
-21:19:49 GET / ok
-21:19:52 GET /file_100k.bin ok
-21:19:53 GET /file_100k.bin ok
-21:19:54 GET /file_100k.bin ok
-21:19:57 GET /file_100k.bin ok
-21:19:58 PING ok
-21:19:59 GET / ok
-21:20:00 PING ok
-21:20:01 GET / ok
-21:20:03 GET /file_1m.bin ok
-21:20:04 GET /file_100k.bin ok
-21:20:07 GET / ok
-21:20:08 PING ok
-21:20:09 GET / ok
-21:20:11 GET /file_1m.bin ok
-21:20:12 PING ok
-21:20:14 GET /file_1m.bin ok
-21:20:17 GET /file_1m.bin ok
-21:20:18 GET /file_100k.bin ok
-21:20:20 GET /file_100k.bin ok
-21:20:23 GET /file_1m.bin ok
-21:20:27 GET /file_100k.bin ok
-21:20:28 GET / ok
-21:20:29 PING ok
-21:20:31 GET /file_100k.bin ok
-21:20:32 PING ok
-21:20:33 GET /file_100k.bin ok
-21:20:34 GET / ok
-21:20:36 GET /file_100k.bin ok
-21:20:38 GET / ok
-21:20:41 GET / ok
-21:20:43 GET / ok
-21:20:44 PING ok
-21:20:47 GET / ok
-21:20:49 GET / ok
-21:20:50 PING ok
-21:20:51 GET / ok
-21:20:53 GET /file_100k.bin ok
-21:20:56 GET / ok
-21:20:58 GET /file_100k.bin ok
-21:20:59 PING ok
-21:21:02 GET /file_100k.bin ok
-21:21:03 GET /file_100k.bin ok
-21:21:05 GET / ok
-21:21:07 GET /file_1m.bin ok
-21:21:09 GET / ok
-21:21:10 GET /file_100k.bin ok
-21:21:11 GET / ok
-21:21:12 PING ok
-21:21:13 GET / ok
-21:21:14 PING ok
-21:21:16 GET /file_1m.bin ok
-21:21:18 GET /file_100k.bin ok
-21:21:20 GET /file_100k.bin ok
-21:21:21 GET / ok
-21:21:24 GET / ok
-21:21:25 GET / ok
-21:21:27 GET /file_100k.bin ok
-21:21:29 GET / ok
-21:21:32 GET /file_100k.bin ok
-21:21:35 GET / ok
-21:21:36 PING ok
-21:21:37 GET / ok
-21:21:38 PING ok
-21:21:40 GET / ok
-21:21:43 GET /file_100k.bin ok
-21:21:45 GET /file_1m.bin ok
-21:21:47 GET /file_100k.bin ok
-21:21:48 GET /file_100k.bin ok
-21:21:49 PING ok
-21:21:51 GET / ok
-21:21:52 PING ok
-21:21:54 GET / ok
-21:21:55 PING ok
-21:21:57 GET /file_100k.bin ok
-21:21:59 GET / ok
-21:22:00 PING ok
-21:22:01 GET / ok
-21:22:02 PING ok
-21:22:05 GET / ok
-21:22:06 PING ok
-21:22:08 GET /file_1m.bin ok
-21:22:11 GET / ok
-21:22:13 GET /file_100k.bin ok
-21:22:15 GET / ok
-21:22:18 GET / ok
-21:22:20 GET /file_100k.bin ok
-21:22:22 GET / ok
-21:22:23 GET / ok
-21:22:25 GET / ok
-21:22:28 GET /file_100k.bin ok
-21:22:29 GET / ok
-21:22:30 GET /file_100k.bin ok
-21:22:32 GET /file_100k.bin ok
-21:22:35 GET / ok
-21:22:36 PING ok
-21:22:39 GET / ok
-21:22:40 GET /file_1m.bin ok
-21:22:41 PING ok
-21:22:43 GET / ok
-21:22:45 GET / ok
-21:22:48 GET /file_1m.bin ok
-21:22:51 GET /file_100k.bin ok
-21:22:54 GET / ok
-21:22:57 GET /file_1m.bin ok
-21:22:58 GET /file_1m.bin ok
-21:22:59 GET /file_100k.bin ok
-21:23:01 GET / ok
-21:23:02 PING ok
-21:23:04 GET /file_100k.bin ok
-21:23:06 GET /file_100k.bin ok
-21:23:07 PING ok
-21:23:11 GET /file_100k.bin ok
-21:23:14 GET / ok
-21:23:15 PING ok
-21:23:17 GET / ok
-21:23:18 PING ok
-21:23:20 GET / ok
-21:23:21 GET / ok
-21:23:22 GET /file_100k.bin ok
-21:23:24 GET /file_100k.bin ok
-21:23:26 GET / ok
-21:23:27 GET /file_1m.bin ok
-21:23:30 GET / ok
-21:23:32 GET / ok
-21:23:34 GET /file_100k.bin ok
-21:23:35 GET / ok
-21:23:38 GET / ok
-21:23:39 GET / ok
-21:23:42 GET / ok
-21:23:43 GET / ok
-21:23:44 PING ok
-21:23:46 GET / ok
-21:23:48 GET / ok
-21:23:50 GET / ok
-21:23:52 GET / ok
-21:23:55 GET /file_1m.bin ok
-21:23:57 GET /file_100k.bin ok
-21:23:58 GET / ok
-21:24:00 GET /file_1m.bin ok
-21:24:01 PING ok
-21:24:04 GET /file_100k.bin ok
-21:24:06 GET /file_100k.bin ok
-21:24:09 GET / FAILED
-21:24:10 PING ok
-21:24:11 GET / FAILED
-21:24:13 GET / FAILED
-21:24:14 GET /file_100k.bin FAILED
-21:24:15 GET / FAILED
-21:24:16 GET /file_100k.bin FAILED
-21:24:17 GET /file_1m.bin FAILED
-21:24:21 GET / FAILED
-21:24:27 GET / FAILED
-21:24:32 GET / FAILED
+10:19:10 client starting normal traffic to 10.89.60.10
+10:19:10 GET /file_1m.bin ok
+10:19:13 GET / ok
+10:19:16 GET / ok
+10:19:19 GET /file_100k.bin ok
+10:19:20 PING ok
+10:19:23 GET / ok
+10:19:24 PING ok
+10:19:26 GET / ok
+10:19:27 PING ok
+10:19:28 GET /file_100k.bin ok
+10:19:29 GET / ok
+10:19:32 GET /file_100k.bin ok
+10:19:34 GET / ok
+10:19:35 GET / ok
+10:19:37 GET / ok
+10:19:40 GET /file_100k.bin ok
+10:19:43 GET /file_100k.bin ok
+10:19:44 GET /file_100k.bin ok
+10:19:45 PING ok
+10:19:47 GET /file_100k.bin ok
+10:19:49 GET / ok
+10:19:51 GET /file_100k.bin ok
+10:19:52 PING ok
+10:19:53 GET /file_1m.bin ok
+10:19:55 GET /file_100k.bin ok
+10:19:57 GET / ok
+10:19:59 GET / ok
+10:20:00 PING ok
+10:20:01 GET /file_100k.bin ok
+10:20:02 GET /file_100k.bin ok
+10:20:04 GET / ok
+10:20:05 PING ok
+10:20:08 GET / ok
+10:20:10 GET / ok
+10:20:11 GET / ok
+10:20:14 GET /file_100k.bin ok
+10:20:16 GET /file_100k.bin ok
+10:20:17 GET / ok
+10:20:18 PING ok
+10:20:19 GET /file_1m.bin ok
+10:20:20 GET /file_1m.bin ok
+10:20:21 PING ok
+10:20:24 GET /file_100k.bin ok
+10:20:26 GET /file_100k.bin ok
+10:20:27 GET / ok
+10:20:29 GET / ok
+10:20:31 GET /file_100k.bin ok
+10:20:33 GET / ok
+10:20:36 GET / ok
+10:20:39 GET /file_1m.bin ok
+10:20:40 PING ok
+10:20:41 GET /file_1m.bin ok
+10:20:42 PING ok
+10:20:44 GET / ok
+10:20:45 GET / ok
+10:20:46 PING ok
+10:20:48 GET /file_100k.bin ok
+10:20:50 GET / ok
+10:20:51 GET / ok
+10:20:54 GET / ok
+10:20:55 GET /file_1m.bin ok
+10:20:58 GET / ok
+10:20:59 PING ok
+10:21:01 GET / ok
+10:21:03 GET / ok
+10:21:06 GET /file_100k.bin ok
+10:21:07 GET /file_1m.bin ok
+10:21:10 GET /file_1m.bin ok
+10:21:11 PING ok
+10:21:14 GET /file_1m.bin ok
+10:21:16 GET / ok
+10:21:19 GET / ok
+10:21:20 PING ok
+10:21:22 GET /file_1m.bin ok
+10:21:23 GET / ok
+10:21:26 GET / ok
+10:21:27 PING ok
+10:21:29 GET /file_100k.bin ok
+10:21:32 GET /file_100k.bin ok
+10:21:34 GET /file_100k.bin ok
+10:21:36 GET /file_100k.bin ok
+10:21:39 GET /file_1m.bin ok
+10:21:40 PING ok
+10:21:43 GET /file_1m.bin ok
+10:21:44 GET /file_100k.bin ok
+10:21:46 GET / ok
+10:21:49 GET /file_100k.bin ok
+10:21:51 GET /file_100k.bin ok
+10:21:52 GET / ok
+10:21:55 GET /file_1m.bin ok
+10:21:56 GET / ok
+10:21:58 GET /file_100k.bin ok
+10:21:59 PING ok
+10:22:00 GET / ok
+10:22:02 GET / ok
+10:22:04 GET / ok
+10:22:05 PING ok
+10:22:06 GET / ok
+10:22:09 GET /file_100k.bin ok
+10:22:11 GET / ok
+10:22:13 GET / ok
+10:22:14 GET /file_100k.bin ok
+10:22:15 GET /file_100k.bin ok
+10:22:16 GET / ok
+10:22:17 GET / ok
+10:22:20 GET / ok
+10:22:21 GET /file_100k.bin ok
+10:22:23 GET /file_1m.bin ok
+10:22:25 GET /file_1m.bin ok
+10:22:26 PING ok
+10:22:27 GET /file_100k.bin ok
+10:22:28 PING ok
+10:22:29 GET /file_100k.bin ok
+10:22:32 GET / ok
+10:22:33 GET / ok
+10:22:36 GET /file_1m.bin ok
+10:22:38 GET / ok
+10:22:39 GET /file_1m.bin ok
+10:22:40 PING ok
+10:22:41 GET / ok
+10:22:43 GET / ok
+10:22:44 GET / ok
+10:22:46 GET / ok
+10:22:49 GET /file_100k.bin ok
+10:22:50 PING ok
+10:22:51 GET / ok
+10:22:52 GET /file_100k.bin ok
+10:22:53 GET / ok
+10:22:56 GET / ok
+10:22:57 GET / ok
+10:22:58 GET / ok
+10:23:01 GET / ok
+10:23:02 PING ok
+10:23:04 GET /file_100k.bin ok
+10:23:05 PING ok
+10:23:07 GET / ok
+10:23:10 GET /file_1m.bin ok
+10:23:12 GET / ok
+10:23:14 GET /file_100k.bin ok
+10:23:16 GET / ok
+10:23:19 GET /file_1m.bin ok
+10:23:20 PING ok
+10:23:21 GET / ok
+10:23:23 GET /file_100k.bin ok
+10:23:26 GET /file_1m.bin ok
+10:23:28 GET / ok
+10:23:29 PING ok
+10:23:30 GET / ok
+10:23:32 GET / ok
+10:23:35 GET /file_1m.bin ok
+10:23:38 GET /file_100k.bin ok
+10:23:41 GET /file_1m.bin ok
+10:23:42 GET /file_1m.bin ok
+10:23:45 GET / ok
+10:23:47 GET / ok
+10:23:50 GET /file_100k.bin ok
+10:23:52 GET /file_100k.bin ok
+10:23:54 GET /file_100k.bin ok
+10:23:57 GET /file_100k.bin ok
+10:24:00 GET /file_100k.bin ok
+10:24:01 PING ok
+10:24:02 GET / ok
+10:24:05 GET / ok
+10:24:08 GET /file_100k.bin ok
+10:24:11 GET / ok
+10:24:12 GET / ok
+10:24:13 GET /file_100k.bin ok
+10:24:15 GET / ok
+10:24:18 GET / ok

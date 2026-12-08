@@ -17,11 +17,15 @@ import Fastify from "fastify";
 import fastifyStatic from "@fastify/static";
 import { alerts, blocklist, captures, clients, flows, overview, xdpSeries } from "./data.js";
 import { replay, requestBlock } from "./actions.js";
+import type { ActionResult } from "../../shared/types.js";
 
 const PORT = Number(process.env.PORT ?? 8080);
 const PUBLIC_DIR = process.env.PUBLIC_DIR;
 
 const app = Fastify({ logger: { level: process.env.LOG_LEVEL ?? "info" } });
+
+/** 202 accepted, 409 the cycle is not running, 400 invalid request. */
+const status = (r: ActionResult) => (r.ok ? 202 : r.notRunning ? 409 : 400);
 
 const clampLimit = (v: unknown, def: number, max: number) => {
   const n = Number(v);
@@ -54,17 +58,17 @@ app.get<{ Querystring: { limit?: string } }>("/api/alerts", async (req) =>
 
 app.post<{ Body: { ip?: string } }>("/api/blocklist", async (req, reply) => {
   const result = await requestBlock(String(req.body?.ip ?? ""), "block");
-  return reply.code(result.ok ? 202 : 400).send(result);
+  return reply.code(status(result)).send(result);
 });
 
 app.delete<{ Params: { ip: string } }>("/api/blocklist/:ip", async (req, reply) => {
   const result = await requestBlock(req.params.ip, "unblock");
-  return reply.code(result.ok ? 202 : 400).send(result);
+  return reply.code(status(result)).send(result);
 });
 
 app.post<{ Body: { ip?: string; rows?: number } }>("/api/replay", async (req, reply) => {
   const result = await replay(String(req.body?.ip ?? ""), Number(req.body?.rows ?? 20));
-  return reply.code(result.ok ? 202 : 400).send(result);
+  return reply.code(status(result)).send(result);
 });
 
 if (PUBLIC_DIR) {
