@@ -99,7 +99,7 @@ docker run --rm -v "$PWD/..":/pkg -w /pkg/lab3 g7-python bash prepare_inputs.sh
 
   Both `OK`s mean the inputs are byte-identical to ours.
 
-## Step A3: Run the notebook
+## Step A3: Run the notebook and note this will take time
 
 ```bash
 docker run --rm -v "$PWD/..":/pkg -w /pkg/lab3 g7-python \
