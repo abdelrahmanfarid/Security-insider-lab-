@@ -127,7 +127,7 @@ docker run --rm -v "$PWD/..":/pkg -w /pkg/lab2 g7-python \
   python train_models.py ../data/Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv
 cd ..
 
-# Step 4 - Lab 3: 8 models + comparison
+# Step 4 - Lab 3: 8 models + comparison this can take a while  leave it to take its time
 cd lab3
 docker run --rm -v "$PWD/..":/pkg -w /pkg/lab3 g7-python bash prepare_inputs.sh
 docker run --rm -v "$PWD/..":/pkg -w /pkg/lab3 g7-python \
